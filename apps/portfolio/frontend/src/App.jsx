@@ -1,0 +1,87 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import { AuthProvider, useAuth } from './hooks/useAuth'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import Loader from './components/ui/Loader'
+
+import Home      from './pages/Home'
+import About     from './pages/About'
+import Skills    from './pages/Skills'
+import Projects  from './pages/Projects'
+import Services  from './pages/Services'
+import Pricing   from './pages/Pricing'
+import Contact   from './pages/Contact'
+import Login     from './pages/Login'
+import Register  from './pages/Register'
+import Dashboard from './pages/Dashboard'
+
+/**
+ * ProtectedRoute : réservé aux admins (ROLE_ADMIN)
+ * Les users avec ROLE_USER peuvent consulter le site public
+ * mais n'ont PAS accès au dashboard d'administration.
+ */
+const AdminRoute = ({ children }) => {
+  const { user, loading } = useAuth()
+  if (loading) return <Loader />
+  if (!user) return <Navigate to="/login" replace />
+  if (!user.roles?.includes('ROLE_ADMIN')) {
+    return <Navigate to="/" replace />
+  }
+  return children
+}
+
+const Layout = ({ children }) => (
+  <>
+    <Navbar />
+    <main>{children}</main>
+    <Footer />
+  </>
+)
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: '#101C30',
+              color: '#EEF2F8',
+              border: '1px solid rgba(201,168,76,0.25)',
+              borderRadius: '12px',
+              fontSize: '14px',
+            },
+            success: { iconTheme: { primary:'#C9A84C', secondary:'#080E1A' } },
+          }}
+        />
+        <Routes>
+          {/* ── Pages publiques avec layout ── */}
+          <Route path="/"         element={<Layout><Home /></Layout>} />
+          <Route path="/about"    element={<Layout><About /></Layout>} />
+          <Route path="/skills"   element={<Layout><Skills /></Layout>} />
+          <Route path="/projects" element={<Layout><Projects /></Layout>} />
+          <Route path="/services" element={<Layout><Services /></Layout>} />
+          <Route path="/pricing"  element={<Layout><Pricing /></Layout>} />
+          <Route path="/contact"  element={<Layout><Contact /></Layout>} />
+
+          {/* ── Auth (sans layout) ── */}
+          <Route path="/login"    element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          {/* ── Dashboard admin uniquement ── */}
+          <Route path="/admin" element={
+            <AdminRoute>
+              <Dashboard />
+            </AdminRoute>
+          } />
+          {/* Ancienne adresse : redirigée vers /admin */}
+          <Route path="/dashboard" element={<Navigate to="/admin" replace />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}

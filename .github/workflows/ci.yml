@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  portfolio-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/portfolio/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/portfolio/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  experience-3d:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/experience-3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/experience-3d/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  backend-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntaxe PHP (le backend n'a pas encore de tests automatisés)
+        run: find apps/portfolio/backend/src apps/portfolio/backend/migrations -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  brand-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aucune ancienne graphie du nom ou du domaine (jd3s, Jd³S, j3ds.digital)
+        run: |
+          if grep -rIn -i --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.github -e 'jd3s' -e 'jd³s' -e 'j3ds\.digital' .; then
+            echo "Ancienne graphie trouvée : utiliser J3DS / j3ds"; exit 1
+          fi

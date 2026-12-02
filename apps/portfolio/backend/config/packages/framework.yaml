@@ -1,0 +1,31 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    http_method_override: true
+
+    # Enables session support
+    session:
+        handler_id: null
+        cookie_secure: auto
+        cookie_samesite: lax
+        storage_factory_id: session.storage.factory.native
+
+    # Enables PHP to parse the content-type header
+    php_errors:
+        log: true
+
+    serializer:
+        enabled: true
+        enable_annotations: true
+
+    validation:
+        email_validation_mode: html5
+
+    # Enables PropertyInfo component
+    property_info:
+        enabled: false
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

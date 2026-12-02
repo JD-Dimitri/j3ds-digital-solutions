@@ -1,0 +1,49 @@
+# BILAN_BASCULE_HORS_LIMITE — PORTFOLIO J3DS
+
+Mis à jour le 02/12/2026 à 13h50 (Europe/Paris). Environnement : assistant IA cloud — statut ACTIF. REINIT. : non communiquée.
+
+## Projet, dépôt, Git
+- Projet : PORTFOLIO J3DS (J3DS Digital Solutions).
+- Dépôt : `JD-Dimitri/j3ds-digital-solutions` (public). Branche : `main`. Dernier commit : **aucun** (dépôt distant vide au 02/12/2026).
+- État Git : arborescence préparée localement, **non committée, non poussée** (pas d'autorisation permanente).
+- Chaque projet J3DS a son propre dépôt ; le portfolio (futur www.j3ds.fr, domaine à acheter) regroupe et présente les projets.
+- À présenter : www.mayalabdel.com, www.mon-plombier.fr, www.diditime.fr, www.jeuxcomplets.fr, GPV, DocsMaker, etc.
+- Domaine cible : `j3ds.fr` — **NON ACHETÉ au 02/12/2026** (information de l'utilisateur). Le site n'est donc pas encore en ligne. Disponibilité à vérifier chez le registrar ; si le nom est pris, adapter CORS (`CORS_ALLOW_ORIGIN`), `API_BASE` et les adresses e-mail.
+- Adresses supposées : `contact@j3ds.fr` (destinataire) et `noreply@j3ds.fr` (expéditeur) — à confirmer, et à créer une fois le domaine acheté.
+
+## Fonctionnalités réalisées
+| Livrable | Implémenté | Testé | Validé | Synchronisé | Déployé |
+| --- | --- | --- | --- | --- | --- |
+| `apps/portfolio` (React + Symfony) : accueil premium, bascule 3D, `/admin` (vidéos du cube), API `cube-videos` | Oui | Build frontend + parcours `/admin` en navigateur avec API simulée ; PHP : `php -l` seulement (backend jamais exécuté) | Non | Non | Non |
+| `apps/experience-3d` (R3F) | Partiel | Build (voir CI/tests) | Non | Non | Non |
+| `public/experience.html` (landing) : curseur masqué sur tactile, formulaire de contact | Oui | Navigateur mobile émulé + bureau, API simulée | Non | Non | Non |
+| `public/cube.html` (cube) : mode public, vidéos chargées depuis l'API, plus de sélecteur de fichiers | Oui | Chrome, 6 vidéos servies par API simulée, cas vide et erreur API | En attente | Non | Non |
+
+## Tests exécutés et CI
+Voir la section « Vérifications » ci-dessous. Aucun workflow GitHub Actions n'existe tant que rien n'est poussé.
+
+## Travaux restants
+00. Valider le parcours `/admin` avec le vrai backend (jamais exécuté) : `composer install`, migration `Version20240102000000`, envoi d'une vraie vidéo.
+0. Renseigner la section Projets du portfolio avec les sites et projets listés ci-dessus (titre, description, lien, visuel).
+1. Fonction « 360° » (vidéo équirectangulaire sur sphère) dans le cube.
+2. Subdivision 1→16 et morphing cube → sphère dans le cube autonome.
+3. ~~Brancher le bouton 3D dans Home.jsx~~ : fait (bascule Standard ⇄ Expérience 3D, lien Navbar).
+4. Fonctions Grok non codées : tablette 3D du hero, logo intelligent, portrait pointilliste, tunnel d'hyperespace, filtre Projets, `/dev`, pied de page volcanique, modes doux/immersif.
+5. CORS durci (origines j3ds.fr + localhost) ; secrets (JWT, MAILER_DSN, base) à renseigner hors dépôt avant production.
+6. Chiffres à confirmer : « 5 ans XP » (About, experience.html) et « 50+ projets » (experience.html) ne viennent pas de vous.
+7. Sphère de mots verts (projet 3D antérieur) : à récupérer depuis le dépôt que vous allez créer.
+8. Projets web et 3D : un dépôt par projet, puis intégration ici après réception des liens.
+
+## Blocages et décisions attendues
+- Autorisation de commit/push dans `j3ds-digital-solutions` (et accès en écriture pour la session).
+- Confirmer que ce dépôt est bien celui du PORTFOLIO J3DS.
+- Format de la vidéo 360° (équirectangulaire 2:1 ?) et mode d'accès (bouton de bascule ou entrée séparée).
+- Durée de la visite guidée du cube : 70 s (actuelle) ou 25 s (ancienne) ?
+- Hébergement O2switch : adresse de l'API (`api.j3ds.fr` supposée), version PHP, limites d'envoi, SMTP de `contact@j3ds.fr`.
+
+## Prochaine action concrète
+Après autorisation : premier commit de l'arborescence, push, puis lecture du résultat GitHub Actions.
+
+## JP et JPGLOB
+- JP (cube autonome) : 100 % implémenté, 70 % testé, 0 % validé.
+- JPGLOB (portfolio luxe 3D complet) : environ 38 %.

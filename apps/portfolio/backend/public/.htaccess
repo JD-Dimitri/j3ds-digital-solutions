@@ -1,0 +1,28 @@
+# Symfony sur Apache / LiteSpeed (O2switch)
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_URI}::$0 ^(/.+)/(.*)::\2$
+    RewriteRule .* - [E=BASE:%1]
+
+    # Transmet l'en-tête Authorization (JWT) à PHP
+    RewriteCond %{HTTP:Authorization} .+
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%0]
+
+    RewriteCond %{ENV:REDIRECT_STATUS} =""
+    RewriteRule ^index\.php(?:/(.*)|$) %{ENV:BASE}/$1 [R=301,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ %{ENV:BASE}/index.php [L]
+</IfModule>
+
+# Les vidéos du cube sont lues par WebGL depuis j3ds.fr : l'autorisation CORS est indispensable.
+<IfModule mod_headers.c>
+    SetEnvIf Origin "^https://(www\.)?j3ds\.fr$" J3DS_ORIGIN=$0
+    <FilesMatch "\.(mp4|webm)$">
+        Header set Access-Control-Allow-Origin "%{J3DS_ORIGIN}e" env=J3DS_ORIGIN
+        Header append Vary Origin
+    </FilesMatch>
+</IfModule>

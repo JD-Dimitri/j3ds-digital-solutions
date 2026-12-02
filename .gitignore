@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env.local
+# Vidéos locales : volumineuses, à garder hors dépôt (ou passer par Git LFS)
+assets/videos/*
+!assets/videos/.gitkeep

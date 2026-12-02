@@ -1,0 +1,7 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        envelope:
+            sender: 'noreply@j3ds.fr'
+        headers:
+            From: 'J3DS Digital Solutions <noreply@j3ds.fr>'
