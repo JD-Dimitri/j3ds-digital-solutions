@@ -66,3 +66,10 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - Menu : boutons « Expérience 3D » et « J3DS Agency AI » (grisés tant que /admin ne les active pas) ; menu complet à partir de 1280 px, menu mobile en dessous.
 - Vérifié dans le navigateur (build de production servi en local) : thème bleu par défaut, bascule Monograph, sélecteur mobile.
 - Réorientation : portfolio = bleu + Monograph ; la page « Développeur de l’Extrême » (public/experience.html) devient le portail 3D, titre validé « Développeur web, explorateur 3D » (à appliquer).
+
+### Mise à jour 2026-12-19 18:25
+- Portail 3D (public/experience.html) : titre « Développeur web, explorateur 3D » appliqué (titre de page, hero, édition Réunion). Édition Paris inchangée (« Architecte du Digital »), à arbitrer.
+- Accueil (Home.jsx) reconstruit sur le portfolio bleu local : badge disponibilité, « Jean Dimitri DAMOUR, Développeur fullstack », mayalabdel.com, technologies, faits vérifiables (sans les chiffres inventés de la version locale), réalisations, et deux cartes Expérience 3D / J3DS Agency AI qui passent par les interrupteurs /admin.
+- Vérifié dans le navigateur (build de production) : thèmes bleu et Monograph, portail 3D.
+- Limite connue : /experience.html reste accessible en tapant son adresse, même si l’espace est désactivé (page statique). À traiter côté serveur (.htaccess ou contrôleur) au déploiement.
+- Reste : vraies pages /experience (hub) et /agency (offre Maxooh like), routes françaises, tests API Symfony.
