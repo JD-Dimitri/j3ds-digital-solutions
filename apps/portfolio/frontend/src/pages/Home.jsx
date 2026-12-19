@@ -10,6 +10,15 @@ import SpaceLink from '../components/ui/SpaceLink'
 
 const stack = ['React', 'Symfony', 'TypeScript', 'MySQL', 'Docker', 'Tailwind CSS', 'Three.js']
 
+// Chiffres à fournir par Dimitri : « X » en attendant (décision du 19/12/2026).
+// Ne jamais remplacer X par une valeur non vérifiée.
+const stats = [
+  { value: 'X',   label: 'Projets livrés' },
+  { value: 'X',   label: 'Clients satisfaits' },
+  { value: 'X ans', label: 'D’expérience' },
+  { value: 'X %', label: 'Satisfaction' },
+]
+
 // Faits vérifiables uniquement (pas de chiffres inventés)
 const facts = [
   { value: 'Symfony · React', label: 'Fullstack, de la base de données à l’interface' },
@@ -108,9 +117,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── CHIFFRES (X = à remplir) ────────────────────────── */}
+      <section className="relative max-w-6xl mx-auto px-6 pb-16">
+        <div className="gold-line mb-14" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {stats.map((st, i) => (
+            <motion.div key={st.label} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}
+              className="text-center rounded-2xl p-6" style={{ background: 'var(--navy-surface)', border: '1px solid rgb(var(--gold-rgb) / 0.1)' }}>
+              <p className="text-4xl font-black gradient-text">{st.value}</p>
+              <p className="text-xs uppercase tracking-widest mt-2" style={{ color: 'var(--slate)' }}>{st.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
       {/* ── FAITS ──────────────────────────────────────────── */}
       <section className="relative max-w-6xl mx-auto px-6 pb-28">
-        <div className="gold-line mb-14" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {facts.map((f, i) => (
             <motion.div key={f.value} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}

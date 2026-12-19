@@ -73,3 +73,7 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - Vérifié dans le navigateur (build de production) : thèmes bleu et Monograph, portail 3D.
 - Limite connue : /experience.html reste accessible en tapant son adresse, même si l’espace est désactivé (page statique). À traiter côté serveur (.htaccess ou contrôleur) au déploiement.
 - Reste : vraies pages /experience (hub) et /agency (offre Maxooh like), routes françaises, tests API Symfony.
+
+### Mise à jour 2026-12-19 18:30 (décisions de Dimitri)
+- Édition Paris du portail : « Architecte du Digital » conservé.
+- Accueil : bloc chiffres avec « X » (projets, clients, années, satisfaction), à remplir plus tard par Dimitri avec des valeurs vérifiées. Ne pas mettre en ligne avec des X.
