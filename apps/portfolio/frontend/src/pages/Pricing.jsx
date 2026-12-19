@@ -85,17 +85,17 @@ export default function Pricing() {
               transition={{ delay:i*0.1 }} whileHover={{ y:-4 }}
               className="relative rounded-2xl p-8 transition-all duration-300"
               style={plan.popular ? {
-                background:'linear-gradient(160deg, rgba(21,32,53,0.95), rgba(12,21,37,0.95))',
-                border:'1px solid rgba(201,168,76,0.4)',
-                boxShadow:'0 0 60px rgba(201,168,76,0.1), 0 24px 60px rgba(0,0,0,0.4)',
+                background:'linear-gradient(160deg, rgb(var(--navy-card-rgb) / 0.95), rgb(var(--navy-mid-rgb) / 0.95))',
+                border:'1px solid rgb(var(--gold-rgb) / 0.4)',
+                boxShadow:'0 0 60px rgb(var(--gold-rgb) / 0.1), 0 24px 60px rgba(0,0,0,0.4)',
               } : {
                 background:'var(--navy-card)',
-                border:'1px solid rgba(201,168,76,0.08)',
+                border:'1px solid rgb(var(--gold-rgb) / 0.08)',
               }}>
 
               {plan.popular && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-5 py-1 text-xs font-black rounded-full"
-                  style={{ background:'linear-gradient(135deg,#7A5A0F,#C9A84C)', color:'#080E1A', letterSpacing:'0.08em' }}>
+                  style={{ background:'linear-gradient(135deg,var(--gold-dark),var(--gold))', color:'var(--navy)', letterSpacing:'0.08em' }}>
                   ★ POPULAIRE
                 </div>
               )}
@@ -107,7 +107,7 @@ export default function Pricing() {
                 {plan.price ? (
                   <div className="flex items-end gap-1">
                     <span className="text-5xl font-black gradient-text">{plan.price}€</span>
-                    <span className="text-xs mb-2" style={{ color:'rgba(138,155,184,0.5)' }}>/projet HT</span>
+                    <span className="text-xs mb-2" style={{ color:'rgb(var(--slate-rgb) / 0.5)' }}>/projet HT</span>
                   </div>
                 ) : (
                   <span className="text-3xl font-black" style={{ color:'var(--white)' }}>Sur devis</span>
@@ -118,7 +118,7 @@ export default function Pricing() {
                 {plan.features.map(f => (
                   <li key={f} className="flex items-start gap-3 text-sm">
                     <span className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs"
-                      style={{ background:'rgba(201,168,76,0.12)', border:'1px solid rgba(201,168,76,0.25)', color:'var(--gold)' }}>
+                      style={{ background:'rgb(var(--gold-rgb) / 0.12)', border:'1px solid rgb(var(--gold-rgb) / 0.25)', color:'var(--gold)' }}>
                       ✓
                     </span>
                     <span style={{ color:'var(--slate-light)' }}>{f}</span>
@@ -129,18 +129,18 @@ export default function Pricing() {
               <Link to="/contact"
                 className={`block w-full text-center py-3.5 rounded-xl text-sm font-bold transition-all duration-300 ${plan.popular ? 'btn-gold' : ''}`}
                 style={!plan.popular ? {
-                  border:'1px solid rgba(201,168,76,0.2)',
+                  border:'1px solid rgb(var(--gold-rgb) / 0.2)',
                   color:'var(--slate-light)',
                 } : {}}
-                onMouseEnter={e => !plan.popular && (e.currentTarget.style.borderColor='rgba(201,168,76,0.5)')}
-                onMouseLeave={e => !plan.popular && (e.currentTarget.style.borderColor='rgba(201,168,76,0.2)')}>
+                onMouseEnter={e => !plan.popular && (e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.5)')}
+                onMouseLeave={e => !plan.popular && (e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.2)')}>
                 {plan.cta}
               </Link>
             </motion.div>
           ))}
         </div>
 
-        <p className="text-center text-xs mt-8" style={{ color:'rgba(138,155,184,0.3)' }}>
+        <p className="text-center text-xs mt-8" style={{ color:'rgb(var(--slate-rgb) / 0.3)' }}>
           Prix HT — Devis gratuit et sans engagement sous 24h — Paiement en 3× disponible
         </p>
 
@@ -157,7 +157,7 @@ export default function Pricing() {
                 initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
                 viewport={{ once:true }} transition={{ delay:i*0.08 }}
                 className="rounded-xl p-5"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.08)' }}>
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                 <p className="font-semibold text-sm mb-2" style={{ color:'var(--gold)' }}>{faq.q}</p>
                 <p className="text-sm leading-relaxed" style={{ color:'var(--slate)' }}>{faq.a}</p>
               </motion.div>

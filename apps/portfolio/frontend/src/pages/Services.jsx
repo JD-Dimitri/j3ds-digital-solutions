@@ -44,7 +44,7 @@ export default function Services() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1,2,3,4,5,6].map(i => (
               <div key={i} className="rounded-2xl h-48 animate-pulse"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.06)' }} />
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.06)' }} />
             ))}
           </div>
         ) : (
@@ -71,7 +71,7 @@ export default function Services() {
                 initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
                 viewport={{ once:true }} transition={{ delay:i*0.1 }}
                 className="relative rounded-2xl p-6"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.1)' }}>
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                 <span className="text-3xl font-black gradient-text block mb-3">{step.n}</span>
                 <h4 className="font-bold mb-2" style={{ color:'var(--white)' }}>{step.title}</h4>
                 <p className="text-sm" style={{ color:'var(--slate)' }}>{step.desc}</p>
@@ -88,9 +88,9 @@ export default function Services() {
         <motion.div initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }}
           viewport={{ once:true }}
           className="mt-16 text-center rounded-3xl p-12 relative overflow-hidden"
-          style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.15)' }}>
+          style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.15)' }}>
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background:'radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 60%)' }} />
+            style={{ background:'radial-gradient(ellipse at 50% 0%, rgb(var(--gold-rgb) / 0.07) 0%, transparent 60%)' }} />
           <h3 className="text-3xl font-black mb-4" style={{ color:'var(--white)' }}>
             Un projet en tête ?
           </h3>

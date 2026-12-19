@@ -4,6 +4,9 @@ import { AuthProvider, useAuth } from './hooks/useAuth'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Loader from './components/ui/Loader'
+import SpaceGate from './components/ui/SpaceGate'
+import { ThemeProvider } from './hooks/useTheme'
+import { SiteSettingsProvider } from './hooks/useSiteSettings'
 
 import Home      from './pages/Home'
 import About     from './pages/About'
@@ -41,19 +44,21 @@ const Layout = ({ children }) => (
 
 export default function App() {
   return (
+    <ThemeProvider>
     <AuthProvider>
+    <SiteSettingsProvider>
       <BrowserRouter>
         <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              background: '#101C30',
-              color: '#EEF2F8',
-              border: '1px solid rgba(201,168,76,0.25)',
+              background: 'var(--navy-surface)',
+              color: 'var(--white)',
+              border: '1px solid rgb(var(--gold-rgb) / 0.25)',
               borderRadius: '12px',
               fontSize: '14px',
             },
-            success: { iconTheme: { primary:'#C9A84C', secondary:'#080E1A' } },
+            success: { iconTheme: { primary:'var(--gold)', secondary:'var(--navy)' } },
           }}
         />
         <Routes>
@@ -65,6 +70,10 @@ export default function App() {
           <Route path="/services" element={<Layout><Services /></Layout>} />
           <Route path="/pricing"  element={<Layout><Pricing /></Layout>} />
           <Route path="/contact"  element={<Layout><Contact /></Layout>} />
+
+          {/* ── Espaces activables depuis /admin (pages complètes : étape suivante) ── */}
+          <Route path="/experience" element={<Layout><SpaceGate space="experience_3d"><Navigate to="/experience.html" replace /></SpaceGate></Layout>} />
+          <Route path="/agency"     element={<Layout><SpaceGate space="agency_ai"><Home /></SpaceGate></Layout>} />
 
           {/* ── Auth (sans layout) ── */}
           <Route path="/login"    element={<Login />} />
@@ -82,6 +91,8 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
+    </SiteSettingsProvider>
     </AuthProvider>
+    </ThemeProvider>
   )
 }

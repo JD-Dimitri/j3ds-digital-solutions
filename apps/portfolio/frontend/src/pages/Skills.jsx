@@ -92,15 +92,15 @@ export default function Skills() {
                 initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }}
                 viewport={{ once:true }} transition={{ delay:i*0.1 }}
                 className="rounded-xl p-5 flex items-start gap-4"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.12)' }}>
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.12)' }}>
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-xl"
-                  style={{ background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.2)' }}>
+                  style={{ background:'rgb(var(--gold-rgb) / 0.1)', border:'1px solid rgb(var(--gold-rgb) / 0.2)' }}>
                   🏆
                 </div>
                 <div>
                   <p className="font-bold text-sm gradient-text">{cert.title}</p>
                   <p className="text-xs mt-0.5 leading-relaxed" style={{ color:'var(--slate)' }}>{cert.org}</p>
-                  <p className="text-xs mt-1.5 font-semibold" style={{ color:'rgba(201,168,76,0.5)' }}>{cert.year}</p>
+                  <p className="text-xs mt-1.5 font-semibold" style={{ color:'rgb(var(--gold-rgb) / 0.5)' }}>{cert.year}</p>
                 </div>
               </motion.div>
             ))}

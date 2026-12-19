@@ -53,12 +53,12 @@ export default function Projects() {
             <button key={f} onClick={() => setFilter(f)}
               className="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
               style={filter===f ? {
-                background:'linear-gradient(135deg,#7A5A0F,#C9A84C)',
-                color:'#080E1A',
-                boxShadow:'0 0 20px rgba(201,168,76,0.25)',
+                background:'linear-gradient(135deg,var(--gold-dark),var(--gold))',
+                color:'var(--navy)',
+                boxShadow:'0 0 20px rgb(var(--gold-rgb) / 0.25)',
               } : {
-                background:'rgba(12,21,37,0.7)',
-                border:'1px solid rgba(201,168,76,0.12)',
+                background:'rgb(var(--navy-mid-rgb) / 0.7)',
+                border:'1px solid rgb(var(--gold-rgb) / 0.12)',
                 color:'var(--slate)',
               }}
               onMouseEnter={e => filter!==f && (e.currentTarget.style.color='var(--white)')}
@@ -73,7 +73,7 @@ export default function Projects() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1,2,3,4,5,6].map(i => (
               <div key={i} className="rounded-2xl h-72 animate-pulse"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.06)' }} />
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.06)' }} />
             ))}
           </div>
         ) : (
@@ -85,7 +85,7 @@ export default function Projects() {
         )}
 
         {!loading && filtered.length === 0 && (
-          <div className="text-center py-20 text-sm" style={{ color:'rgba(138,155,184,0.4)' }}>
+          <div className="text-center py-20 text-sm" style={{ color:'rgb(var(--slate-rgb) / 0.4)' }}>
             Aucun projet pour ce filtre.
           </div>
         )}

@@ -37,6 +37,7 @@ security:
         - { path: ^/api/services$,         roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/projects/\d+$,     roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/cube-videos$,      roles: PUBLIC_ACCESS, methods: [GET] }
+        - { path: ^/api/settings$,         roles: PUBLIC_ACCESS, methods: [GET] }
 
         # Connecté (user et admin)
         - { path: ^/api/me,                roles: IS_AUTHENTICATED_FULLY }

@@ -9,7 +9,7 @@ export default function ProjectCard({ project, onDelete, isAdmin }) {
       viewport={{ once:true }} whileHover={{ y:-6 }}
       transition={{ duration:0.5, ease:[0.22,1,0.36,1] }}
       className="group relative rounded-2xl overflow-hidden card-hover"
-      style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.1)' }}
+      style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}
     >
       {/* Image */}
       <div className="relative h-48 overflow-hidden" style={{ background:'var(--navy-surface)' }}>
@@ -19,11 +19,11 @@ export default function ProjectCard({ project, onDelete, isAdmin }) {
         ) : (
           <div className="w-full h-full flex items-center justify-center text-5xl opacity-10">💎</div>
         )}
-        <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(8,14,26,0.8) 0%, transparent 60%)' }} />
+        <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgb(var(--navy-rgb) / 0.8) 0%, transparent 60%)' }} />
         <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
           {project.tech_stack?.slice(0,3).map(t => (
             <span key={t} className="px-2 py-0.5 text-xs font-medium rounded-md"
-              style={{ background:'rgba(201,168,76,0.12)', border:'1px solid rgba(201,168,76,0.2)', color:'var(--gold)', backdropFilter:'blur(4px)' }}>
+              style={{ background:'rgb(var(--gold-rgb) / 0.12)', border:'1px solid rgb(var(--gold-rgb) / 0.2)', color:'var(--gold)', backdropFilter:'blur(4px)' }}>
               {t}
             </span>
           ))}

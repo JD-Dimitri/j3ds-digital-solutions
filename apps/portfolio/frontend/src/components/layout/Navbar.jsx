@@ -40,9 +40,9 @@ export default function Navbar() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={scrolled ? {
-        background: 'rgba(8,14,26,0.92)',
+        background: 'rgb(var(--navy-rgb) / 0.92)',
         backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(201,168,76,0.1)',
+        borderBottom: '1px solid rgb(var(--gold-rgb) / 0.1)',
         boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
       } : { background: 'transparent' }}
     >
@@ -61,16 +61,16 @@ export default function Navbar() {
                 key={to}
                 to={to}
                 className="relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 rounded-lg"
-                style={{ color: active ? 'var(--gold)' : 'rgba(184,197,214,0.7)' }}
+                style={{ color: active ? 'var(--gold)' : 'rgb(var(--slate-light-rgb) / 0.7)' }}
                 onMouseEnter={e => !active && (e.currentTarget.style.color = 'var(--white)')}
-                onMouseLeave={e => !active && (e.currentTarget.style.color = 'rgba(184,197,214,0.7)')}
+                onMouseLeave={e => !active && (e.currentTarget.style.color = 'rgb(var(--slate-light-rgb) / 0.7)')}
               >
                 {label}
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-lg"
-                    style={{ background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.18)' }}
+                    style={{ background: 'rgb(var(--gold-rgb) / 0.08)', border: '1px solid rgb(var(--gold-rgb) / 0.18)' }}
                   />
                 )}
               </Link>
@@ -79,8 +79,8 @@ export default function Navbar() {
           {/* Bascule vers le portfolio immersif (page statique) */}
           <a href="/experience.html"
             className="ml-2 px-3.5 py-2 text-sm font-semibold rounded-lg transition-all duration-200"
-            style={{ color:'var(--gold)', border:'1px solid rgba(201,168,76,0.3)' }}
-            onMouseEnter={e => { e.currentTarget.style.background='rgba(201,168,76,0.1)' }}
+            style={{ color:'var(--gold)', border:'1px solid rgb(var(--gold-rgb) / 0.3)' }}
+            onMouseEnter={e => { e.currentTarget.style.background='rgb(var(--gold-rgb) / 0.1)' }}
             onMouseLeave={e => { e.currentTarget.style.background='transparent' }}>
             Expérience 3D
           </a>
@@ -92,7 +92,7 @@ export default function Navbar() {
             <>
               {/* User badge */}
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-                style={{ background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.15)' }}>
+                style={{ background: 'rgb(var(--gold-rgb) / 0.06)', border: '1px solid rgb(var(--gold-rgb) / 0.15)' }}>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 <span className="text-xs font-medium" style={{ color: 'var(--slate-light)' }}>
                   {isAdmin ? 'Admin' : 'Utilisateur'}
@@ -106,7 +106,7 @@ export default function Navbar() {
               <button
                 onClick={handleLogout}
                 className="px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200"
-                style={{ color: 'rgba(138,155,184,0.7)', border: '1px solid rgba(255,255,255,0.06)' }}
+                style={{ color: 'rgb(var(--slate-rgb) / 0.7)', border: '1px solid rgba(255,255,255,0.06)' }}
               >
                 Déconnexion
               </button>
@@ -115,7 +115,7 @@ export default function Navbar() {
             <>
               <Link to="/login"
                 className="px-4 py-2 text-sm font-medium transition-colors rounded-xl"
-                style={{ color: 'rgba(184,197,214,0.7)' }}>
+                style={{ color: 'rgb(var(--slate-light-rgb) / 0.7)' }}>
                 Connexion
               </Link>
               <Link to="/contact" className="btn-gold px-5 py-2 text-sm rounded-xl">
@@ -146,7 +146,7 @@ export default function Navbar() {
             initial={{ opacity:0, height:0 }}
             animate={{ opacity:1, height:'auto' }}
             exit={{ opacity:0, height:0 }}
-            style={{ background:'rgba(8,14,26,0.97)', backdropFilter:'blur(20px)', borderBottom:'1px solid rgba(201,168,76,0.1)' }}
+            style={{ background:'rgb(var(--navy-rgb) / 0.97)', backdropFilter:'blur(20px)', borderBottom:'1px solid rgb(var(--gold-rgb) / 0.1)' }}
           >
             <div className="px-6 py-4 flex flex-col gap-1">
               {publicLinks.map(({ to, label }) => (
@@ -157,7 +157,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <a href="/experience.html" className="py-2.5 text-sm font-semibold" style={{ color:'var(--gold)' }}>Expérience 3D →</a>
-              <div className="pt-3 mt-1 flex gap-3" style={{ borderTop:'1px solid rgba(201,168,76,0.1)' }}>
+              <div className="pt-3 mt-1 flex gap-3" style={{ borderTop:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                 {user ? (
                   <>
                     {isAdmin && <Link to="/admin" className="flex-1 text-center py-2.5 text-sm font-semibold rounded-xl btn-gold">Admin</Link>}
@@ -165,7 +165,7 @@ export default function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link to="/login" className="flex-1 text-center py-2.5 text-sm rounded-xl" style={{ border:'1px solid rgba(201,168,76,0.2)', color:'var(--slate-light)' }}>Connexion</Link>
+                    <Link to="/login" className="flex-1 text-center py-2.5 text-sm rounded-xl" style={{ border:'1px solid rgb(var(--gold-rgb) / 0.2)', color:'var(--slate-light)' }}>Connexion</Link>
                     <Link to="/contact" className="flex-1 text-center py-2.5 text-sm font-semibold rounded-xl btn-gold">Contact</Link>
                   </>
                 )}

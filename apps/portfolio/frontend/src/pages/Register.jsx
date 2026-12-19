@@ -31,7 +31,7 @@ export default function Register() {
     <div className="min-h-screen flex items-center justify-center px-6 relative" style={{ background:'var(--navy)' }}>
       <div className="absolute inset-0 grid-overlay" />
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background:'radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.04) 0%, transparent 65%)' }} />
+        style={{ background:'radial-gradient(ellipse at 50% 40%, rgb(var(--gold-rgb) / 0.04) 0%, transparent 65%)' }} />
 
       <div className="w-full max-w-md relative">
         <motion.div initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.7 }}>
@@ -43,14 +43,14 @@ export default function Register() {
           </div>
 
           <form onSubmit={handleSubmit} className="rounded-2xl p-8 flex flex-col gap-5"
-            style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.12)' }}>
+            style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.12)' }}>
             <div>
               <label className="block text-xs font-medium mb-1.5" style={{ color:'var(--slate)' }}>Adresse email *</label>
               <input type="email" required className="input-field" placeholder="vous@exemple.com"
                 value={form.email} onChange={e=>setForm({...form,email:e.target.value})} />
             </div>
             <div>
-              <label className="block text-xs font-medium mb-1.5" style={{ color:'var(--slate)' }}>Mot de passe * <span style={{ color:'rgba(138,155,184,0.5)' }}>(min. 8 caractères)</span></label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color:'var(--slate)' }}>Mot de passe * <span style={{ color:'rgb(var(--slate-rgb) / 0.5)' }}>(min. 8 caractères)</span></label>
               <input type="password" required minLength={8} className="input-field" placeholder="••••••••"
                 value={form.password} onChange={e=>setForm({...form,password:e.target.value})} />
             </div>
@@ -60,7 +60,7 @@ export default function Register() {
                 value={form.confirm} onChange={e=>setForm({...form,confirm:e.target.value})} />
             </div>
 
-            <div className="rounded-xl p-3 text-xs" style={{ background:'rgba(201,168,76,0.04)', border:'1px solid rgba(201,168,76,0.1)' }}>
+            <div className="rounded-xl p-3 text-xs" style={{ background:'rgb(var(--gold-rgb) / 0.04)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
               <p style={{ color:'var(--slate)' }}>
                 Le premier compte créé reçoit automatiquement les droits <strong style={{ color:'var(--gold)' }}>Admin</strong>.
                 Les suivants ont un rôle <strong style={{ color:'var(--white)' }}>Utilisateur</strong> (lecture seule).

@@ -30,24 +30,24 @@ export default function About() {
             <div className="relative">
               <motion.div
                 animate={{ boxShadow:[
-                  '0 0 40px rgba(201,168,76,0.1)',
-                  '0 0 80px rgba(201,168,76,0.25)',
-                  '0 0 40px rgba(201,168,76,0.1)',
+                  '0 0 40px rgb(var(--gold-rgb) / 0.1)',
+                  '0 0 80px rgb(var(--gold-rgb) / 0.25)',
+                  '0 0 40px rgb(var(--gold-rgb) / 0.1)',
                 ]}}
                 transition={{ duration:4, repeat:Infinity }}
                 className="w-72 h-72 rounded-3xl flex items-center justify-center"
-                style={{ background:'linear-gradient(135deg, var(--navy-surface), var(--navy-card))', border:'1px solid rgba(201,168,76,0.2)' }}>
+                style={{ background:'linear-gradient(135deg, var(--navy-surface), var(--navy-card))', border:'1px solid rgb(var(--gold-rgb) / 0.2)' }}>
                 <Logo size="xl" showSlogan />
               </motion.div>
               {/* Badge flottant */}
               <motion.div animate={{ y:[0,-8,0] }} transition={{ duration:3, repeat:Infinity }}
                 className="absolute -bottom-4 -right-4 rounded-xl px-4 py-2"
-                style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.3)', boxShadow:'0 8px 32px rgba(0,0,0,0.4)' }}>
+                style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.3)', boxShadow:'0 8px 32px rgba(0,0,0,0.4)' }}>
                 <p className="text-sm font-bold gradient-text">5 ans XP</p>
               </motion.div>
               <motion.div animate={{ y:[0,8,0] }} transition={{ duration:3.5, repeat:Infinity }}
                 className="absolute -top-4 -left-4 rounded-xl px-4 py-2"
-                style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.2)' }}>
+                style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.2)' }}>
                 <p className="text-xs font-semibold" style={{ color:'var(--slate-light)' }}>La Réunion · Paris</p>
               </motion.div>
             </div>
@@ -77,7 +77,7 @@ export default function About() {
             <div className="grid grid-cols-2 gap-3">
               {infos.map(item => (
                 <div key={item.label} className="rounded-xl p-4"
-                  style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.08)' }}>
+                  style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                   <p className="text-xs mb-1" style={{ color:'var(--slate)' }}>{item.label}</p>
                   <p className="text-sm font-semibold" style={{ color:'var(--white)' }}>{item.value}</p>
                 </div>
@@ -91,9 +91,9 @@ export default function About() {
               </a>
               <a href="https://github.com" target="_blank" rel="noreferrer"
                 className="px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300"
-                style={{ border:'1px solid rgba(201,168,76,0.2)', color:'var(--slate-light)' }}
-                onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(201,168,76,0.4)'; e.currentTarget.style.color='var(--gold)' }}
-                onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(201,168,76,0.2)'; e.currentTarget.style.color='var(--slate-light)' }}>
+                style={{ border:'1px solid rgb(var(--gold-rgb) / 0.2)', color:'var(--slate-light)' }}
+                onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.4)'; e.currentTarget.style.color='var(--gold)' }}
+                onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.2)'; e.currentTarget.style.color='var(--slate-light)' }}>
                 GitHub →
               </a>
             </div>
@@ -115,9 +115,9 @@ export default function About() {
                 viewport={{ once:true }} transition={{ delay:i*0.1 }}
                 whileHover={{ y:-4 }}
                 className="rounded-2xl p-6 transition-all duration-300"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.08)' }}
-                onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(201,168,76,0.25)'}
-                onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(201,168,76,0.08)'}>
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}
+                onMouseEnter={e=>e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.25)'}
+                onMouseLeave={e=>e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.08)'}>
                 <div className="text-3xl mb-4">{v.icon}</div>
                 <h4 className="font-bold text-lg mb-2 gradient-text">{v.title}</h4>
                 <p className="text-sm leading-relaxed" style={{ color:'var(--slate)' }}>{v.desc}</p>

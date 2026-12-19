@@ -85,6 +85,13 @@ export const uploadCubeVideo = (mode, face, file, onProgress) => {
 export const deleteCubeVideo = (id) =>
   api.delete(`/api/admin/cube-videos/${id}`)
 
+// Accès aux espaces Expérience 3D / J3DS Agency AI (lecture publique, écriture admin)
+export const getSettings = () =>
+  api.get('/api/settings')
+
+export const updateSetting = (key, enabled) =>
+  api.put(`/api/admin/settings/${key}`, { enabled })
+
 export const getUploadUrl = (path) =>
   path ? `${BASE_URL}${path}` : null
 

@@ -5,7 +5,7 @@ import Logo from '../ui/Logo'
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer style={{ borderTop:'1px solid rgba(201,168,76,0.1)', background:'var(--navy-mid)' }}>
+    <footer style={{ borderTop:'1px solid rgb(var(--gold-rgb) / 0.1)', background:'var(--navy-mid)' }}>
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
@@ -39,9 +39,9 @@ export default function Footer() {
               {['GitHub','LinkedIn','Twitter'].map(s => (
                 <motion.a key={s} href="#" whileHover={{ y:-2 }}
                   className="text-xs font-medium transition-colors duration-200"
-                  style={{ color:'rgba(138,155,184,0.5)' }}
+                  style={{ color:'rgb(var(--slate-rgb) / 0.5)' }}
                   onMouseEnter={e=>e.currentTarget.style.color='var(--gold)'}
-                  onMouseLeave={e=>e.currentTarget.style.color='rgba(138,155,184,0.5)'}>
+                  onMouseLeave={e=>e.currentTarget.style.color='rgb(var(--slate-rgb) / 0.5)'}>
                   {s}
                 </motion.a>
               ))}
@@ -50,8 +50,8 @@ export default function Footer() {
         </div>
         <div className="gold-line my-8" />
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-xs" style={{ color:'rgba(138,155,184,0.35)' }}>© {year} J3DS Digital Solutions. Tous droits réservés.</p>
-          <p className="text-xs" style={{ color:'rgba(201,168,76,0.4)' }}>Crafting Digital Excellence</p>
+          <p className="text-xs" style={{ color:'rgb(var(--slate-rgb) / 0.35)' }}>© {year} J3DS Digital Solutions. Tous droits réservés.</p>
+          <p className="text-xs" style={{ color:'rgb(var(--gold-rgb) / 0.4)' }}>Crafting Digital Excellence</p>
         </div>
       </div>
     </footer>

@@ -14,23 +14,23 @@ export default function Logo({ size = 'md', showSlogan = false }) {
         className="relative flex-shrink-0 flex items-center justify-center rounded-xl"
         style={{
           width: s.w, height: s.h,
-          background: 'linear-gradient(135deg, #0C1525 0%, #152035 100%)',
-          border: '1px solid rgba(201,168,76,0.35)',
-          boxShadow: '0 0 18px rgba(201,168,76,0.15), inset 0 1px 0 rgba(201,168,76,0.1)',
+          background: 'linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-card) 100%)',
+          border: '1px solid rgb(var(--gold-rgb) / 0.35)',
+          boxShadow: '0 0 18px rgb(var(--gold-rgb) / 0.15), inset 0 1px 0 rgb(var(--gold-rgb) / 0.1)',
         }}
       >
         {/* Diamond accent */}
         <div
           className="absolute inset-0 rounded-xl opacity-20"
           style={{
-            background: 'linear-gradient(135deg, rgba(201,168,76,0.3) 0%, transparent 60%)',
+            background: 'linear-gradient(135deg, rgb(var(--gold-rgb) / 0.3) 0%, transparent 60%)',
           }}
         />
         <span
           className="relative font-black tracking-tight"
           style={{
             fontSize: s.w * 0.38,
-            background: 'linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A)',
+            background: 'linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
           }}
@@ -44,7 +44,7 @@ export default function Logo({ size = 'md', showSlogan = false }) {
         <span
           className={`font-black tracking-wider ${s.text}`}
           style={{
-            background: 'linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C)',
+            background: 'linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             letterSpacing: '0.06em',
@@ -54,14 +54,14 @@ export default function Logo({ size = 'md', showSlogan = false }) {
         </span>
         <span
           className={`font-semibold tracking-widest uppercase ${s.slogan}`}
-          style={{ color: 'rgba(184,197,214,0.7)', letterSpacing: '0.18em' }}
+          style={{ color: 'rgb(var(--slate-light-rgb) / 0.7)', letterSpacing: '0.18em' }}
         >
           Digital Solutions
         </span>
         {showSlogan && (
           <span
             className="text-[9px] mt-0.5"
-            style={{ color: 'rgba(201,168,76,0.6)', letterSpacing: '0.12em', fontStyle: 'italic' }}
+            style={{ color: 'rgb(var(--gold-rgb) / 0.6)', letterSpacing: '0.12em', fontStyle: 'italic' }}
           >
             Crafting Digital Excellence
           </span>

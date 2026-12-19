@@ -47,3 +47,15 @@ Après autorisation : premier commit de l'arborescence, push, puis lecture du r�
 ## JP et JPGLOB
 - JP (cube autonome) : 100 % implémenté, 70 % testé, 0 % validé.
 - JPGLOB (portfolio luxe 3D complet) : environ 38 %.
+
+## 2026-12-19 — branche feat/portfolio-unifie (locale, non poussée)
+
+Fait (build `npm run build` réussi, `php -l` sans erreur) :
+- 5 thèmes (sombre, clair, bleu, doré, monograph) : variables CSS dans `frontend/src/index.css`, couleurs Tailwind branchées dessus, 184 couleurs en dur remplacées, `ThemeProvider` + `ThemeSwitcher`.
+- API : entité `SiteSetting`, `GET /api/settings` (public), `PUT /api/admin/settings/{key}` (ROLE_ADMIN), migration `Version20261219000000` (les deux espaces démarrent désactivés).
+- /admin : onglet « Accès espaces » avec interrupteurs Expérience 3D et J3DS Agency AI.
+- `SpaceGate` / `SpaceLink` : espace désactivé = « En cours de développement », y compris en accès direct.
+- Routes `/experience` et `/agency` protégées (contenu provisoire).
+
+Reste à faire : ThemeSwitcher et boutons SpaceLink dans `Navbar.jsx`, accueil type GitHub (`Home.jsx`), vraies pages `/experience` (hub 4 cartes) et `/agency` (offre Maxooh like), routes françaises, tests navigateur des 5 thèmes, migration à exécuter en local. Non testé : l'API (PHP/Composer non lancés).
+Le `.env` versionné n'a pas été touché (attente accord de Dimitri).

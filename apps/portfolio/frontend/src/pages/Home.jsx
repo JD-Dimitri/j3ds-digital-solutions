@@ -39,15 +39,15 @@ function ModeSwitch() {
   return (
     <div role="group" aria-label="Choix de l’édition du portfolio"
       className="inline-flex items-center rounded-full p-1"
-      style={{ background: 'rgba(12,21,37,0.85)', border: '1px solid rgba(201,168,76,0.2)' }}>
+      style={{ background: 'rgb(var(--navy-mid-rgb) / 0.85)', border: '1px solid rgb(var(--gold-rgb) / 0.2)' }}>
       <span aria-current="true" className="px-5 py-2 text-xs font-semibold tracking-widest uppercase rounded-full"
-        style={{ background: 'linear-gradient(135deg,#8B6914,#C9A84C)', color: '#080E1A' }}>
+        style={{ background: 'linear-gradient(135deg,var(--gold-dark),var(--gold))', color: 'var(--navy)' }}>
         Standard
       </span>
       <a href={IMMERSIVE_URL}
         className="px-5 py-2 text-xs font-semibold tracking-widest uppercase rounded-full transition-colors"
         style={{ color: 'var(--gold)' }}
-        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(201,168,76,0.12)')}
+        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgb(var(--gold-rgb) / 0.12)')}
         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}>
         Expérience 3D
       </a>
@@ -61,7 +61,7 @@ export default function Home() {
       {/* Fond : grille + halos */}
       <div className="absolute inset-0 grid-overlay pointer-events-none" />
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%)' }} />
+        style={{ background: 'radial-gradient(circle, rgb(var(--gold-rgb) / 0.07) 0%, transparent 65%)' }} />
 
       {/* ── HERO ───────────────────────────────────────────── */}
       <section className="relative max-w-6xl mx-auto px-6 pt-32 pb-24 min-h-screen flex flex-col justify-center">
@@ -86,8 +86,8 @@ export default function Home() {
             <Link to="/contact" className="btn-gold px-9 py-4 text-sm rounded-xl">Démarrer un projet →</Link>
             <a href={IMMERSIVE_URL}
               className="px-9 py-4 text-sm font-semibold rounded-xl transition-all duration-300"
-              style={{ border: '1px solid rgba(201,168,76,0.3)', color: 'var(--gold)' }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(201,168,76,0.08)')}
+              style={{ border: '1px solid rgb(var(--gold-rgb) / 0.3)', color: 'var(--gold)' }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = 'rgb(var(--gold-rgb) / 0.08)')}
               onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}>
               Entrer dans l’expérience 3D
             </a>
@@ -101,7 +101,7 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {facts.map((f, i) => (
             <motion.div key={f.value} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}
-              className="glass rounded-2xl p-6 card-hover" style={{ border: '1px solid rgba(201,168,76,0.12)' }}>
+              className="glass rounded-2xl p-6 card-hover" style={{ border: '1px solid rgb(var(--gold-rgb) / 0.12)' }}>
               <p className="text-xl font-black gradient-text mb-2">{f.value}</p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--slate)' }}>{f.label}</p>
             </motion.div>
@@ -126,7 +126,7 @@ export default function Home() {
             <motion.a key={r.name} href={r.href} target="_blank" rel="noreferrer"
               {...reveal} transition={{ ...reveal.transition, delay: i * 0.07 }}
               className="group flex items-center justify-between rounded-2xl p-6 card-hover"
-              style={{ background: 'var(--navy-surface)', border: '1px solid rgba(201,168,76,0.1)' }}>
+              style={{ background: 'var(--navy-surface)', border: '1px solid rgb(var(--gold-rgb) / 0.1)' }}>
               <span className="text-lg font-bold" style={{ color: 'var(--white)' }}>{r.name}</span>
               <span className="text-sm transition-transform group-hover:translate-x-1" style={{ color: 'var(--gold)' }}>Visiter ↗</span>
             </motion.a>
@@ -138,10 +138,10 @@ export default function Home() {
       <section className="relative max-w-6xl mx-auto px-6 pb-32">
         <motion.a href={IMMERSIVE_URL} {...reveal}
           className="group relative block rounded-3xl overflow-hidden p-10 md:p-16 text-center"
-          style={{ background: 'linear-gradient(160deg, #0C1525, #080E1A)', border: '1px solid rgba(201,168,76,0.25)' }}>
+          style={{ background: 'linear-gradient(160deg, var(--navy-mid), var(--navy))', border: '1px solid rgb(var(--gold-rgb) / 0.25)' }}>
           <div className="absolute inset-0 opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse at 50% 120%, rgba(201,168,76,0.18), transparent 60%)' }} />
-          <p className="relative text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'rgba(201,168,76,0.7)' }}>
+            style={{ background: 'radial-gradient(ellipse at 50% 120%, rgb(var(--gold-rgb) / 0.18), transparent 60%)' }} />
+          <p className="relative text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'rgb(var(--gold-rgb) / 0.7)' }}>
             Édition immersive
           </p>
           <h2 className="relative text-3xl md:text-5xl font-black mb-5">

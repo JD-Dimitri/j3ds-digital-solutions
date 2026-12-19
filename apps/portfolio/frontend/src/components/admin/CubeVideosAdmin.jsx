@@ -34,7 +34,7 @@ function FaceCard({ face, video, busy, progress, onPick, onDelete }) {
       className="rounded-2xl p-4 flex flex-col gap-3"
       style={{
         background: 'var(--navy-surface)',
-        border: `1px ${over ? 'solid' : 'dashed'} ${over || face.star ? 'var(--gold)' : 'rgba(201,168,76,0.2)'}`,
+        border: `1px ${over ? 'solid' : 'dashed'} ${over || face.star ? 'var(--gold)' : 'rgb(var(--gold-rgb) / 0.2)'}`,
       }}>
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--gold)' }}>
@@ -44,7 +44,7 @@ function FaceCard({ face, video, busy, progress, onPick, onDelete }) {
       </div>
 
       <div className="rounded-xl overflow-hidden flex items-center justify-center"
-        style={{ background: 'rgba(8,14,26,0.7)', aspectRatio: '1 / 1' }}>
+        style={{ background: 'rgb(var(--navy-rgb) / 0.7)', aspectRatio: '1 / 1' }}>
         {video ? (
           <video key={video.url} src={video.url} muted loop playsInline controls
             className="w-full h-full object-cover" />
@@ -61,7 +61,7 @@ function FaceCard({ face, video, busy, progress, onPick, onDelete }) {
 
       {busy ? (
         <div>
-          <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(201,168,76,0.12)' }}>
+          <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgb(var(--gold-rgb) / 0.12)' }}>
             <div className="h-full" style={{ width: `${progress}%`, background: 'var(--gold)', transition: 'width .2s' }} />
           </div>
           <p className="text-xs mt-1" style={{ color: 'var(--slate)' }}>
@@ -140,7 +140,7 @@ export default function CubeVideosAdmin() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl p-6" style={{ background: 'var(--navy-surface)', border: '1px solid rgba(201,168,76,0.1)' }}>
+      <div className="rounded-2xl p-6" style={{ background: 'var(--navy-surface)', border: '1px solid rgb(var(--gold-rgb) / 0.1)' }}>
         <h2 className="font-bold mb-1 flex items-center gap-2" style={{ color: 'var(--white)' }}>
           <span className="w-1 h-5 rounded-full" style={{ background: 'var(--gold)' }} />
           Vidéos du cube 3D
@@ -151,11 +151,11 @@ export default function CubeVideosAdmin() {
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-xl p-1" style={{ background: 'rgba(8,14,26,0.6)', border: '1px solid rgba(201,168,76,0.12)' }}>
+          <div className="inline-flex rounded-xl p-1" style={{ background: 'rgb(var(--navy-rgb) / 0.6)', border: '1px solid rgb(var(--gold-rgb) / 0.12)' }}>
             {MODES.map((m) => (
               <button key={m.id} type="button" onClick={() => setMode(m.id)}
                 className="px-4 py-2 text-sm rounded-lg transition-all"
-                style={mode === m.id ? { background: 'rgba(201,168,76,0.15)', color: 'var(--gold)' } : { color: 'var(--slate)' }}>
+                style={mode === m.id ? { background: 'rgb(var(--gold-rgb) / 0.15)', color: 'var(--gold)' } : { color: 'var(--slate)' }}>
                 {m.label}
               </button>
             ))}

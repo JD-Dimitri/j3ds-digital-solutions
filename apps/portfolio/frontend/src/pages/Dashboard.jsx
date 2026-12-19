@@ -5,6 +5,7 @@ import toast from 'react-hot-toast'
 import { useAuth } from '../hooks/useAuth'
 import Logo from '../components/ui/Logo'
 import CubeVideosAdmin from '../components/admin/CubeVideosAdmin'
+import SpacesAdmin from '../components/admin/SpacesAdmin'
 import {
   getProjects, createProject, deleteProject,
   getServices, createService, deleteService,
@@ -12,6 +13,7 @@ import {
 } from '../services/api'
 
 const tabs = [
+  { id:'spaces',   label:'Accès espaces', icon:'🔒' },
   { id:'projects', label:'Projets', icon:'📁' },
   { id:'services', label:'Services', icon:'⚡' },
   { id:'cube',     label:'Vidéos 3D', icon:'🎬' },
@@ -118,21 +120,21 @@ export default function Dashboard() {
     <div className="min-h-screen flex" style={{ background:'var(--navy)' }}>
       {/* ── Sidebar ── */}
       <aside className="fixed top-0 left-0 h-full w-64 flex flex-col z-40"
-        style={{ background:'var(--navy-surface)', borderRight:'1px solid rgba(201,168,76,0.1)' }}>
-        <div className="p-5" style={{ borderBottom:'1px solid rgba(201,168,76,0.08)' }}>
+        style={{ background:'var(--navy-surface)', borderRight:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
+        <div className="p-5" style={{ borderBottom:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
           <Link to="/"><Logo size="sm" /></Link>
         </div>
 
         <nav className="flex-1 p-4 flex flex-col gap-1">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3 px-2" style={{ color:'rgba(201,168,76,0.4)' }}>
+          <p className="text-xs font-semibold uppercase tracking-widest mb-3 px-2" style={{ color:'rgb(var(--gold-rgb) / 0.4)' }}>
             Menu
           </p>
           {tabs.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-3"
               style={tab===t.id ? {
-                background:'rgba(201,168,76,0.1)', color:'var(--gold)',
-                border:'1px solid rgba(201,168,76,0.2)'
+                background:'rgb(var(--gold-rgb) / 0.1)', color:'var(--gold)',
+                border:'1px solid rgb(var(--gold-rgb) / 0.2)'
               } : { color:'var(--slate)', border:'1px solid transparent' }}
               onMouseEnter={e => tab!==t.id && (e.currentTarget.style.color='var(--white)')}
               onMouseLeave={e => tab!==t.id && (e.currentTarget.style.color='var(--slate)')}>
@@ -140,7 +142,7 @@ export default function Dashboard() {
             </button>
           ))}
 
-          <div className="my-4" style={{ height:'1px', background:'rgba(201,168,76,0.08)' }} />
+          <div className="my-4" style={{ height:'1px', background:'rgb(var(--gold-rgb) / 0.08)' }} />
           <Link to="/" className="px-4 py-3 rounded-xl text-sm flex items-center gap-3 transition-all"
             style={{ color:'var(--slate)' }}
             onMouseEnter={e=>e.currentTarget.style.color='var(--white)'}
@@ -149,8 +151,8 @@ export default function Dashboard() {
           </Link>
         </nav>
 
-        <div className="p-4" style={{ borderTop:'1px solid rgba(201,168,76,0.08)' }}>
-          <div className="rounded-xl p-3 mb-3" style={{ background:'rgba(201,168,76,0.05)', border:'1px solid rgba(201,168,76,0.1)' }}>
+        <div className="p-4" style={{ borderTop:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
+          <div className="rounded-xl p-3 mb-3" style={{ background:'rgb(var(--gold-rgb) / 0.05)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span className="text-xs font-semibold" style={{ color:'var(--gold)' }}>Administrateur</span>
@@ -181,7 +183,7 @@ export default function Dashboard() {
             {statCards.map((s,i) => (
               <motion.div key={s.label} initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:i*0.08 }}
                 className="rounded-xl p-4 flex items-center gap-3"
-                style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.1)' }}>
+                style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                 <span className="text-xl">{s.icon}</span>
                 <div>
                   <p className="font-black text-lg gradient-text leading-none">{s.value}</p>
@@ -197,7 +199,7 @@ export default function Dashboard() {
               <motion.div key="projects" initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-16 }}
                 className="flex flex-col gap-6">
                 {/* Add form */}
-                <div className="rounded-2xl p-6" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
+                <div className="rounded-2xl p-6" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                   <h2 className="font-bold mb-5 flex items-center gap-2" style={{ color:'var(--white)' }}>
                     <span className="w-1 h-5 rounded-full" style={{ background:'var(--gold)' }} />
                     Ajouter un projet
@@ -242,10 +244,10 @@ export default function Dashboard() {
                 </div>
 
                 {/* List */}
-                <div className="rounded-2xl overflow-hidden" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
-                  <div className="p-4 flex items-center justify-between" style={{ borderBottom:'1px solid rgba(201,168,76,0.08)' }}>
+                <div className="rounded-2xl overflow-hidden" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
+                  <div className="p-4 flex items-center justify-between" style={{ borderBottom:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                     <h2 className="font-bold text-sm" style={{ color:'var(--white)' }}>
-                      Projets <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background:'rgba(201,168,76,0.1)', color:'var(--gold)' }}>{projects.length}</span>
+                      Projets <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background:'rgb(var(--gold-rgb) / 0.1)', color:'var(--gold)' }}>{projects.length}</span>
                     </h2>
                     <button onClick={fetchProjects} className="text-xs transition-colors" style={{ color:'var(--slate)' }}
                       onMouseEnter={e=>e.currentTarget.style.color='var(--gold)'}
@@ -256,13 +258,13 @@ export default function Dashboard() {
                   {loadPrj ? (
                     <div className="p-8 text-center text-sm" style={{ color:'var(--slate)' }}>Chargement...</div>
                   ) : projects.length===0 ? (
-                    <div className="p-8 text-center text-sm" style={{ color:'rgba(138,155,184,0.4)' }}>Aucun projet. Ajoutez-en un ci-dessus.</div>
+                    <div className="p-8 text-center text-sm" style={{ color:'rgb(var(--slate-rgb) / 0.4)' }}>Aucun projet. Ajoutez-en un ci-dessus.</div>
                   ) : (
                     <div>
                       {projects.map(p => (
                         <div key={p.id} className="flex items-center justify-between px-5 py-3.5 transition-colors"
-                          style={{ borderBottom:'1px solid rgba(201,168,76,0.05)' }}
-                          onMouseEnter={e=>e.currentTarget.style.background='rgba(201,168,76,0.03)'}
+                          style={{ borderBottom:'1px solid rgb(var(--gold-rgb) / 0.05)' }}
+                          onMouseEnter={e=>e.currentTarget.style.background='rgb(var(--gold-rgb) / 0.03)'}
                           onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold truncate" style={{ color:'var(--white)' }}>{p.title}</p>
@@ -287,7 +289,7 @@ export default function Dashboard() {
             {tab==='services' && (
               <motion.div key="services" initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-16 }}
                 className="flex flex-col gap-6">
-                <div className="rounded-2xl p-6" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
+                <div className="rounded-2xl p-6" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                   <h2 className="font-bold mb-5 flex items-center gap-2" style={{ color:'var(--white)' }}>
                     <span className="w-1 h-5 rounded-full" style={{ background:'var(--gold)' }} />
                     Ajouter un service
@@ -313,22 +315,22 @@ export default function Dashboard() {
                   </form>
                 </div>
 
-                <div className="rounded-2xl overflow-hidden" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
-                  <div className="p-4" style={{ borderBottom:'1px solid rgba(201,168,76,0.08)' }}>
+                <div className="rounded-2xl overflow-hidden" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
+                  <div className="p-4" style={{ borderBottom:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                     <h2 className="font-bold text-sm" style={{ color:'var(--white)' }}>
-                      Services <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background:'rgba(201,168,76,0.1)', color:'var(--gold)' }}>{services.length}</span>
+                      Services <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background:'rgb(var(--gold-rgb) / 0.1)', color:'var(--gold)' }}>{services.length}</span>
                     </h2>
                   </div>
                   {loadSvc ? (
                     <div className="p-8 text-center text-sm" style={{ color:'var(--slate)' }}>Chargement...</div>
                   ) : services.length===0 ? (
-                    <div className="p-8 text-center text-sm" style={{ color:'rgba(138,155,184,0.4)' }}>Aucun service.</div>
+                    <div className="p-8 text-center text-sm" style={{ color:'rgb(var(--slate-rgb) / 0.4)' }}>Aucun service.</div>
                   ) : (
                     <div>
                       {services.map(s => (
                         <div key={s.id} className="flex items-center justify-between px-5 py-3.5 transition-colors"
-                          style={{ borderBottom:'1px solid rgba(201,168,76,0.05)' }}
-                          onMouseEnter={e=>e.currentTarget.style.background='rgba(201,168,76,0.03)'}
+                          style={{ borderBottom:'1px solid rgb(var(--gold-rgb) / 0.05)' }}
+                          onMouseEnter={e=>e.currentTarget.style.background='rgb(var(--gold-rgb) / 0.03)'}
                           onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                           <div>
                             <p className="text-sm font-semibold" style={{ color:'var(--white)' }}>{s.title}</p>
@@ -349,6 +351,13 @@ export default function Dashboard() {
               </motion.div>
             )}
 
+            {/* ── ACCÈS AUX ESPACES ── */}
+            {tab==='spaces' && (
+              <motion.div key="spaces" initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-16 }}>
+                <SpacesAdmin />
+              </motion.div>
+            )}
+
             {/* ── VIDÉOS 3D TAB ── */}
             {tab==='cube' && (
               <motion.div key="cube" initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-16 }}>
@@ -360,7 +369,7 @@ export default function Dashboard() {
             {tab==='upload' && (
               <motion.div key="upload" initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-16 }}
                 className="flex flex-col gap-6">
-                <div className="rounded-2xl p-8" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
+                <div className="rounded-2xl p-8" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                   <h2 className="font-bold mb-1 flex items-center gap-2" style={{ color:'var(--white)' }}>
                     <span className="w-1 h-5 rounded-full" style={{ background:'var(--gold)' }} />
                     Upload de fichiers
@@ -377,17 +386,17 @@ export default function Dashboard() {
                     onDrop={handleDrop}
                     className="rounded-2xl p-12 text-center cursor-pointer transition-all duration-300"
                     style={{
-                      border: `2px dashed ${dragOver ? 'var(--gold)' : 'rgba(201,168,76,0.2)'}`,
-                      background: dragOver ? 'rgba(201,168,76,0.05)' : 'rgba(8,14,26,0.4)',
+                      border: `2px dashed ${dragOver ? 'var(--gold)' : 'rgb(var(--gold-rgb) / 0.2)'}`,
+                      background: dragOver ? 'rgb(var(--gold-rgb) / 0.05)' : 'rgb(var(--navy-rgb) / 0.4)',
                     }}
-                    onMouseEnter={e => !uploading && (e.currentTarget.style.borderColor='rgba(201,168,76,0.4)')}
-                    onMouseLeave={e => !dragOver && (e.currentTarget.style.borderColor='rgba(201,168,76,0.2)')}>
+                    onMouseEnter={e => !uploading && (e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.4)')}
+                    onMouseLeave={e => !dragOver && (e.currentTarget.style.borderColor='rgb(var(--gold-rgb) / 0.2)')}>
                     <input ref={fileRef} type="file" accept="image/*,.pdf" className="hidden"
                       onChange={handleFileInput} disabled={uploading} />
                     {uploading ? (
                       <div className="flex flex-col items-center gap-4">
                         <div className="w-12 h-12 rounded-full flex items-center justify-center"
-                          style={{ border:'2px solid rgba(201,168,76,0.2)', borderTopColor:'var(--gold)', animation:'spin 1s linear infinite' }}>
+                          style={{ border:'2px solid rgb(var(--gold-rgb) / 0.2)', borderTopColor:'var(--gold)', animation:'spin 1s linear infinite' }}>
                           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
                         </div>
                         <p className="text-sm" style={{ color:'var(--slate)' }}>Upload en cours...</p>
@@ -395,7 +404,7 @@ export default function Dashboard() {
                     ) : (
                       <div className="flex flex-col items-center gap-3">
                         <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
-                          style={{ background:'rgba(201,168,76,0.08)', border:'1px solid rgba(201,168,76,0.18)' }}>
+                          style={{ background:'rgb(var(--gold-rgb) / 0.08)', border:'1px solid rgb(var(--gold-rgb) / 0.18)' }}>
                           📤
                         </div>
                         <div>
@@ -415,7 +424,7 @@ export default function Dashboard() {
                     {uploadResult && (
                       <motion.div initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                         className="mt-6 rounded-xl p-5"
-                        style={{ background:'rgba(201,168,76,0.05)', border:'1px solid rgba(201,168,76,0.2)' }}>
+                        style={{ background:'rgb(var(--gold-rgb) / 0.05)', border:'1px solid rgb(var(--gold-rgb) / 0.2)' }}>
                         <div className="flex items-center gap-2 mb-3">
                           <span className="w-2 h-2 rounded-full bg-emerald-400" />
                           <p className="text-xs font-bold uppercase tracking-widest" style={{ color:'var(--gold)' }}>
@@ -434,7 +443,7 @@ export default function Dashboard() {
                         {uploadResult.mime.startsWith('image/') && (
                           <img src={uploadResult.url} alt="preview"
                             className="w-full max-h-40 object-cover rounded-lg mb-4"
-                            style={{ border:'1px solid rgba(201,168,76,0.15)' }} />
+                            style={{ border:'1px solid rgb(var(--gold-rgb) / 0.15)' }} />
                         )}
 
                         <div className="flex gap-3">
@@ -444,7 +453,7 @@ export default function Dashboard() {
                           </button>
                           <a href={uploadResult.url} target="_blank" rel="noreferrer"
                             className="px-5 py-2.5 text-sm font-medium rounded-xl transition-all"
-                            style={{ border:'1px solid rgba(201,168,76,0.2)', color:'var(--slate-light)' }}>
+                            style={{ border:'1px solid rgb(var(--gold-rgb) / 0.2)', color:'var(--slate-light)' }}>
                             Ouvrir →
                           </a>
                           <button onClick={() => setUploadResult(null)}
@@ -459,7 +468,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* How-to */}
-                <div className="rounded-xl p-5" style={{ background:'var(--navy-card)', border:'1px solid rgba(201,168,76,0.08)' }}>
+                <div className="rounded-xl p-5" style={{ background:'var(--navy-card)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                   <h3 className="text-sm font-bold mb-4 flex items-center gap-2" style={{ color:'var(--gold)' }}>
                     💡 Comment utiliser l'upload
                   </h3>
@@ -472,7 +481,7 @@ export default function Dashboard() {
                     ].map(([n, text]) => (
                       <li key={n} className="flex gap-3 text-sm">
                         <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5"
-                          style={{ background:'rgba(201,168,76,0.1)', color:'var(--gold)' }}>{n}</span>
+                          style={{ background:'rgb(var(--gold-rgb) / 0.1)', color:'var(--gold)' }}>{n}</span>
                         <span style={{ color:'var(--slate)' }}>{text}</span>
                       </li>
                     ))}

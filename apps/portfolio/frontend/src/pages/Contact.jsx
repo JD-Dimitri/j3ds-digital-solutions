@@ -61,7 +61,7 @@ export default function Contact() {
             <div className="flex flex-col gap-3">
               {infos.map(info => (
                 <div key={info.label} className="flex items-center gap-4 rounded-xl p-4 transition-all duration-200"
-                  style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.08)' }}>
+                  style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
                   <span className="text-xl flex-shrink-0">{info.icon}</span>
                   <div>
                     <p className="text-xs mb-0.5" style={{ color:'var(--slate)' }}>{info.label}</p>
@@ -80,7 +80,7 @@ export default function Contact() {
             </div>
 
             {/* Process */}
-            <div className="rounded-2xl p-5" style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.08)' }}>
+            <div className="rounded-2xl p-5" style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.08)' }}>
               <h4 className="text-sm font-bold mb-4" style={{ color:'var(--gold)' }}>Notre processus</h4>
               {[['01','Consultation','Analyse de vos besoins et objectifs'],
                 ['02','Devis','Proposition détaillée sous 24h'],
@@ -102,7 +102,7 @@ export default function Contact() {
           <motion.form initial={{ opacity:0, x:30 }} animate={{ opacity:1, x:0 }} transition={{ duration:0.7 }}
             onSubmit={handleSubmit}
             className="lg:col-span-3 rounded-2xl p-8 flex flex-col gap-5"
-            style={{ background:'var(--navy-surface)', border:'1px solid rgba(201,168,76,0.1)' }}>
+            style={{ background:'var(--navy-surface)', border:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -123,7 +123,7 @@ export default function Contact() {
               <div>
                 <label className="block text-xs font-medium mb-1.5" style={{ color:'var(--slate)' }}>Budget estimé</label>
                 <select className={inputClass} value={form.budget} onChange={set('budget')}
-                  style={{ background:'rgba(8,14,26,0.7)', color: form.budget ? 'var(--white)' : 'rgba(138,155,184,0.45)' }}>
+                  style={{ background:'rgb(var(--navy-rgb) / 0.7)', color: form.budget ? 'var(--white)' : 'rgb(var(--slate-rgb) / 0.45)' }}>
                   <option value="">Sélectionnez</option>
                   <option value="< 500€">Moins de 500€</option>
                   <option value="500€ - 2000€">500€ — 2 000€</option>
@@ -157,7 +157,7 @@ export default function Contact() {
               ) : 'Envoyer le message →'}
             </motion.button>
 
-            <p className="text-center text-xs" style={{ color:'rgba(138,155,184,0.4)' }}>
+            <p className="text-center text-xs" style={{ color:'rgb(var(--slate-rgb) / 0.4)' }}>
               Vos données sont confidentielles et ne seront jamais partagées.
             </p>
           </motion.form>
