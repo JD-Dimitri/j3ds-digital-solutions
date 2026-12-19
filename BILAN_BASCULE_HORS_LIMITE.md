@@ -108,3 +108,9 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - [À VÉRIFIER / décision Dimitri] `composer.json` fixe Symfony 7.0.*, version en fin de vie avec des failles connues : Composer refuse l'installation par défaut. Recommandation : passer à Symfony 7.4 (LTS). Pas de `composer.lock` versionné.
 - [À VÉRIFIER] Les clés JWT (`config/jwt/*.pem`) doivent être générées sur chaque environnement (`OPENSSL_CONF` à définir sous Windows/Laragon).
 - Base `j3ds_portfolio_test` laissée en place (compte et vidéo de test) : à supprimer quand Dimitri le souhaite.
+
+## 2026-12-19 — Passage à Symfony 7.4 (validé par Dimitri)
+
+- `composer.json` : toutes les contraintes Symfony 7.0.* → 7.4.* ; `composer.lock` versionné (Symfony v7.4.27, « No security vulnerability advisories found »).
+- [FAIT VÉRIFIÉ] Avec la config du dépôt telle quelle : cache:clear et lint:container OK, 21 routes /api, migrations OK sur base vierge, inscription admin, connexion JWT, interrupteur agency_ai, envoi vidéo (Paris, face Plafond), lecture publique, POST /api/contact OK (SMTP localhost = Mailpit).
+- Base de test `j3ds_portfolio_test` supprimée (accord de Dimitri). JEUXCOMPLETS et services Laragon non touchés.
