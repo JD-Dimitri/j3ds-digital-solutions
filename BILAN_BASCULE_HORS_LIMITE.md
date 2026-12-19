@@ -59,3 +59,10 @@ Fait (build `npm run build` réussi, `php -l` sans erreur) :
 
 Reste à faire : ThemeSwitcher et boutons SpaceLink dans `Navbar.jsx`, accueil type GitHub (`Home.jsx`), vraies pages `/experience` (hub 4 cartes) et `/agency` (offre Maxooh like), routes françaises, tests navigateur des 5 thèmes, migration à exécuter en local. Non testé : l'API (PHP/Composer non lancés).
 Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
+
+### Mise à jour 2026-12-19 18:15 (validations de Dimitri)
+- Thèmes : 4 au lieu de 5. Bleu par défaut, Monograph, clair, sombre ; le doré est retiré du portfolio.
+- Sélecteur : un seul rond (thème actif), qui déploie les autres thèmes au clic (Échap ou clic ailleurs pour fermer).
+- Menu : boutons « Expérience 3D » et « J3DS Agency AI » (grisés tant que /admin ne les active pas) ; menu complet à partir de 1280 px, menu mobile en dessous.
+- Vérifié dans le navigateur (build de production servi en local) : thème bleu par défaut, bascule Monograph, sélecteur mobile.
+- Réorientation : portfolio = bleu + Monograph ; la page « Développeur de l’Extrême » (public/experience.html) devient le portail 3D, titre validé « Développeur web, explorateur 3D » (à appliquer).

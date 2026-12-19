@@ -4,20 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══ 5 thèmes : même structure, seules ces variables changent ═══
+/* ═══ 4 thèmes (bleu par défaut, Monograph, clair, sombre) : même structure, seules ces variables changent ═══
    Canaux RGB (« R G B ») pour Tailwind et les transparences : rgb(var(--gold-rgb) / 0.2) */
-:root, [data-theme="dore"] {
-  --gold-rgb: 201 168 76;      --gold-light-rgb: 232 201 122;  --gold-dark-rgb: 139 105 20;
+:root, [data-theme="bleu"] {
+  --gold-rgb: 58 110 224;      --gold-light-rgb: 111 160 255;  --gold-dark-rgb: 21 41 92;
   --navy-rgb: 8 14 26;         --navy-mid-rgb: 12 21 37;
   --navy-surface-rgb: 16 28 48; --navy-card-rgb: 21 32 53;
   --slate-rgb: 138 155 184;    --slate-light-rgb: 184 197 214; --white-rgb: 238 242 248;
-  --on-gold: #080E1A;
+  --on-gold: #FFFFFF;
   --font-head: 'Inter', sans-serif;
   color-scheme: dark;
-}
-[data-theme="bleu"] {
-  --gold-rgb: 58 110 224;      --gold-light-rgb: 111 160 255;  --gold-dark-rgb: 21 41 92;
-  --on-gold: #FFFFFF;
 }
 [data-theme="sombre"] {
   --gold-rgb: 230 237 243;     --gold-light-rgb: 255 255 255;  --gold-dark-rgb: 139 148 158;
@@ -76,7 +72,7 @@ h1, h2, h3 { font-family: var(--font-head); }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior: smooth; }
-body { background: var(--navy); color: var(--white); font-family:'Inter',sans-serif; overflow-x:hidden; transition: background-color .3s, color .3s; }
+body { background: var(--navy); color: var(--white); font-family:'Inter',sans-serif; overflow-x:hidden; }
 
 ::-webkit-scrollbar { width:4px; }
 ::-webkit-scrollbar-track { background: var(--navy); }

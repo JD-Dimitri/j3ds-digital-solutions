@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth'
 import Logo from '../ui/Logo'
+import ThemeSwitcher from '../ui/ThemeSwitcher'
+import SpaceLink from '../ui/SpaceLink'
 
 const publicLinks = [
   { to: '/',          label: 'Accueil' },
@@ -53,7 +55,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden lg:flex items-center gap-0.5">
+        <div className="hidden xl:flex items-center gap-0.5">
           {publicLinks.map(({ to, label }) => {
             const active = location.pathname === to
             return (
@@ -76,18 +78,21 @@ export default function Navbar() {
               </Link>
             )
           })}
-          {/* Bascule vers le portfolio immersif (page statique) */}
-          <a href="/experience.html"
-            className="ml-2 px-3.5 py-2 text-sm font-semibold rounded-lg transition-all duration-200"
-            style={{ color:'var(--gold)', border:'1px solid rgb(var(--gold-rgb) / 0.3)' }}
-            onMouseEnter={e => { e.currentTarget.style.background='rgb(var(--gold-rgb) / 0.1)' }}
-            onMouseLeave={e => { e.currentTarget.style.background='transparent' }}>
+          {/* Les deux espaces, activables depuis /admin */}
+          <SpaceLink space="experience_3d"
+            className="ml-2 px-3.5 py-2 text-sm font-semibold rounded-lg whitespace-nowrap transition-all duration-200"
+            style={{ color:'var(--gold)', border:'1px solid rgb(var(--gold-rgb) / 0.3)' }}>
             Expérience 3D
-          </a>
+          </SpaceLink>
+          <SpaceLink space="agency_ai"
+            className="ml-2 px-3.5 py-2 text-sm font-semibold rounded-lg whitespace-nowrap btn-gold">
+            J3DS Agency AI
+          </SpaceLink>
         </div>
 
         {/* CTA zone */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
+          <ThemeSwitcher />
           {user ? (
             <>
               {/* User badge */}
@@ -126,7 +131,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile burger */}
-        <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 flex flex-col gap-1.5">
+        <button onClick={() => setMenuOpen(!menuOpen)} className="xl:hidden p-2 flex flex-col gap-1.5">
           {[0,1,2].map(i => (
             <motion.span key={i}
               animate={menuOpen
@@ -156,7 +161,9 @@ export default function Navbar() {
                   {label}
                 </Link>
               ))}
-              <a href="/experience.html" className="py-2.5 text-sm font-semibold" style={{ color:'var(--gold)' }}>Expérience 3D →</a>
+              <SpaceLink space="experience_3d" className="py-2.5 text-sm font-semibold" style={{ color:'var(--gold)' }}>Expérience 3D →</SpaceLink>
+              <SpaceLink space="agency_ai" className="py-2.5 text-sm font-semibold" style={{ color:'var(--gold)' }}>J3DS Agency AI →</SpaceLink>
+              <div className="py-2"><ThemeSwitcher align="left" /></div>
               <div className="pt-3 mt-1 flex gap-3" style={{ borderTop:'1px solid rgb(var(--gold-rgb) / 0.1)' }}>
                 {user ? (
                   <>
