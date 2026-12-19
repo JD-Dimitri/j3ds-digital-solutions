@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le globe des mots — J3DS · Développeur web, explorateur 3D</title>
+<meta name="description" content="Un glossaire du web en 3D : cliquez sur un mot du globe pour en lire la définition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#05070d; --ink:#eef2f8; --muted:#8a9bb8; --accent:#ff6a3d; --accent2:#3a6ee0; --line:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body { background:radial-gradient(ellipse at 50% 40%, #0c1630 0%, var(--bg) 65%); color:var(--ink); font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+  nav { position:fixed; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:center; padding:22px 32px; z-index:5; }
+  nav a { color:var(--muted); text-decoration:none; font-size:13px; letter-spacing:.04em; transition:color .2s; }
+  nav a:hover { color:var(--ink); }
+  .logo { font-family:'Space Grotesk'; font-weight:700; letter-spacing:.3em; color:var(--ink); }
+  header { position:fixed; top:84px; left:0; right:0; text-align:center; pointer-events:none; z-index:2; }
+  .label { font-family:'JetBrains Mono'; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-family:'Space Grotesk'; font-size:clamp(28px,4vw,48px); font-weight:700; margin-top:10px; }
+  header p { color:var(--muted); margin-top:8px; font-size:14px; }
+  #stage { position:fixed; inset:0; display:grid; place-items:center; cursor:grab; touch-action:none; }
+  #stage.drag { cursor:grabbing; }
+  #globe { position:relative; width:0; height:0; }
+  .w { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; font-family:'Space Grotesk'; font-weight:600; border:0; background:none; color:var(--ink); cursor:pointer; padding:4px 8px; border-radius:6px; transition:color .2s, background .2s; will-change:transform,opacity; }
+  .w:hover, .w:focus-visible { color:#fff; background:rgba(255,106,61,.18); outline:none; }
+  .w.on { color:var(--accent); }
+  .w[data-cat="back"] { color:#9fc0ff; }
+  .w[data-cat="3d"] { color:#ffc59e; }
+  #ring { position:fixed; width:60vmin; aspect-ratio:1; border-radius:50%; border:1px solid var(--line); left:50%; top:56%; transform:translate(-50%,-50%); pointer-events:none; box-shadow:0 0 120px rgba(58,110,224,.15) inset; }
+  aside { position:fixed; right:28px; bottom:28px; width:min(380px,calc(100vw - 56px)); background:rgba(12,18,34,.88); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:18px; padding:22px 24px; z-index:6; transform:translateY(20px); opacity:0; pointer-events:none; transition:all .35s cubic-bezier(.22,1,.36,1); }
+  aside.open { transform:none; opacity:1; pointer-events:auto; }
+  aside .cat { font-family:'JetBrains Mono'; font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); }
+  aside h2 { font-family:'Space Grotesk'; font-size:26px; margin:6px 0 10px; }
+  aside p { color:#c7d2e3; font-size:14px; line-height:1.6; }
+  aside .ex { margin-top:12px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; }
+  aside button { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--muted); font-size:20px; cursor:pointer; }
+  .legend { position:fixed; left:28px; bottom:28px; display:flex; gap:16px; font-size:12px; color:var(--muted); z-index:3; flex-wrap:wrap; }
+  .legend span::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:var(--c); }
+  @media (max-width:640px){ nav{padding:16px 18px} header{top:66px} .legend{display:none} }
+  @media (prefers-reduced-motion: reduce){ .w{transition:none} }
+</style>
+</head>
+<body>
+<nav>
+  <a href="experience.html">← Les expériences 3D</a>
+  <span class="logo">J3DS</span>
+  <a href="/">Portfolio</a>
+</nav>
+
+<header>
+  <p class="label">Expérience · 01</p>
+  <h1>Le globe des mots</h1>
+  <p>Faites tourner le globe, cliquez sur un mot : sa définition s’affiche.</p>
+</header>
+
+<div id="ring"></div>
+<div id="stage" aria-label="Globe de mots interactif"><div id="globe"></div></div>
+
+<div class="legend">
+  <span style="--c:#eef2f8">Front-end</span>
+  <span style="--c:#9fc0ff">Back-end &amp; outils</span>
+  <span style="--c:#ffc59e">3D &amp; création</span>
+</div>
+
+<aside id="card" aria-live="polite">
+  <button id="close" aria-label="Fermer">×</button>
+  <p class="cat" id="c-cat"></p>
+  <h2 id="c-title"></h2>
+  <p id="c-def"></p>
+  <p class="ex" id="c-ex"></p>
+</aside>
+
+<script>
+const WORDS = [
+  // front
+  ['HTML','front','Le langage qui structure une page : titres, paragraphes, liens, images.','La base de toute page web.'],
+  ['CSS','front','Les règles qui donnent son apparence à une page : couleurs, espacements, mise en page, animations.','Les 4 thèmes du portfolio sont de simples variables CSS.'],
+  ['JavaScript','front','Le langage qui rend une page interactive dans le navigateur.','Ce globe tourne grâce à quelques lignes de JavaScript.'],
+  ['TypeScript','front','JavaScript avec des types : les erreurs sont repérées avant même l’exécution.','Très utile sur les gros projets React.'],
+  ['React','front','Une bibliothèque pour construire une interface à partir de composants réutilisables.','Le portfolio J3DS est une application React.'],
+  ['Next.js','front','Un cadre React qui ajoute le rendu côté serveur, le routage et l’optimisation SEO.','Idéal pour un site vitrine rapide et bien référencé.'],
+  ['Vite','front','Un outil qui lance un projet front en un instant et produit une version optimisée pour la mise en ligne.','Le build du portfolio prend quelques secondes.'],
+  ['Tailwind','front','Un framework CSS fait de petites classes utilitaires, combinées directement dans le HTML.','« px-6 py-4 » : marges intérieures, sans écrire de CSS.'],
+  ['Responsive','front','Une page qui s’adapte à toutes les tailles d’écran, du téléphone au grand moniteur.','Le menu se replie sur mobile.'],
+  ['Accessibilité','front','Rendre un site utilisable par tous, y compris au clavier ou avec un lecteur d’écran.','Chaque mot de ce globe est un vrai bouton.'],
+  ['SEO','front','Le référencement naturel : tout ce qui aide un site à être trouvé sur Google.','Titres clairs, pages rapides, contenu utile.'],
+  ['UX','front','L’expérience utilisateur : la facilité et le plaisir à utiliser un produit.','Un parcours court vers le formulaire de contact.'],
+  // back
+  ['PHP','back','Un langage serveur très répandu sur le web, qui génère les pages et traite les données.','Symfony et WordPress sont écrits en PHP.'],
+  ['Symfony','back','Un framework PHP robuste pour bâtir des applications et des API professionnelles.','L’API du portfolio tourne sous Symfony 7.'],
+  ['API REST','back','Une porte d’entrée qui permet à deux logiciels d’échanger des données par le web.','GET /api/settings renvoie l’état des espaces.'],
+  ['JWT','back','Un jeton signé qui prouve qu’un utilisateur est connecté, sans session côté serveur.','L’espace /admin est protégé par JWT.'],
+  ['SQL','back','Le langage pour interroger une base de données relationnelle.','SELECT * FROM project…'],
+  ['MySQL','back','Une base de données relationnelle très utilisée pour les sites et applications.','Les projets et les réglages du portfolio y sont stockés.'],
+  ['Doctrine','back','L’outil de Symfony qui fait le lien entre les objets PHP et les tables de la base.','Une entité = une table.'],
+  ['Git','back','Le système qui garde l’historique de chaque modification du code.','Chaque étape du portfolio est un commit.'],
+  ['Docker','back','Des conteneurs qui font tourner une application de la même façon partout.','« Ça marche chez moi » devient « ça marche partout ».'],
+  ['Déploiement','back','La mise en ligne d’une nouvelle version, avec une solution de retour arrière.','Toujours une sauvegarde avant.'],
+  ['Sécurité','back','Protéger les données et les accès : validation, chiffrement, moindre privilège.','Les secrets ne vont jamais dans Git.'],
+  ['WordPress','back','Le CMS le plus utilisé au monde, pratique pour gérer soi-même ses contenus.','Thèmes, extensions, WooCommerce.'],
+  // 3d
+  ['Three.js','3d','Une bibliothèque JavaScript qui affiche de la 3D dans le navigateur grâce à WebGL.','Le cube vidéo et le PC 3D l’utilisent.'],
+  ['WebGL','3d','La technologie du navigateur qui dessine de la 3D en s’appuyant sur la carte graphique.','Des millions de triangles, sans plugin.'],
+  ['Shader','3d','Un petit programme exécuté par la carte graphique pour calculer la couleur de chaque pixel.','Les reflets, la lumière, les effets de lave.'],
+  ['Mesh','3d','Un objet 3D fait de sommets reliés en triangles.','Le cube commence avec 12 triangles.'],
+  ['Framer Motion','3d','Une bibliothèque d’animation pour React, fluide et déclarative.','Les apparitions au défilement du portfolio.'],
+  ['Silicium','3d','Le matériau des puces électroniques : tout ordinateur commence par un atome de silicium.','Point de départ du voyage du PC 3D.'],
+  ['IA','3d','Des programmes capables de produire du texte, des images ou des décisions à partir d’exemples.','Jade, l’assistante de J3DS Agency AI.'],
+  ['Prompt','3d','La consigne donnée à une IA pour obtenir le résultat souhaité.','Plus elle est précise, meilleure est la réponse.'],
+];
+const CATS = { front:'Front-end', back:'Back-end & outils', '3d':'3D & création' };
+
+const globe = document.getElementById('globe'), stage = document.getElementById('stage');
+const card = document.getElementById('card');
+const N = WORDS.length;
+const pts = WORDS.map((w, i) => {
+  // répartition de Fibonacci sur la sphère
+  const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i;
+  const el = document.createElement('button');
+  el.className = 'w'; el.textContent = w[0]; el.dataset.cat = w[1]; el.type = 'button';
+  el.addEventListener('click', e => { e.stopPropagation(); open(i); });
+  globe.appendChild(el);
+  return { x: Math.cos(th) * r, y, z: Math.sin(th) * r, el };
+});
+
+let R = 0, ax = 0.0, ay = 0.0, vx = 0.0018, vy = 0.0045, drag = null, sel = -1;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) { vx = 0; vy = 0; }
+const ring = document.getElementById('ring');
+function size(){
+  const top = innerWidth < 640 ? 150 : 190;                      // place sous le titre
+  const h = innerHeight - top - 40;
+  R = Math.min(innerWidth * 0.36, h * 0.42);
+  const cy = top + h / 2;
+  stage.style.paddingTop = (2 * cy - innerHeight) + 'px';
+  ring.style.width = (R * 2.5) + 'px'; ring.style.top = cy + 'px';
+}
+addEventListener('resize', size); size();
+
+function frame(){
+  if (!drag) { ay += vy; ax += vx; vy += ((reduce ? 0 : 0.0045) - vy) * 0.02; vx += ((reduce ? 0 : 0.0018) - vx) * 0.02; }
+  const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+  for (const p of pts) {
+    const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
+    const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+    const s = (z2 + 2) / 3;                       // 0.33 (fond) → 1 (devant)
+    p.el.style.transform = `translate(-50%,-50%) translate(${x1 * R}px,${y2 * R}px) scale(${0.55 + s * 0.75})`;
+    p.el.style.opacity = (0.18 + s * 0.82).toFixed(2);
+    p.el.style.zIndex = Math.round(s * 100);
+    p.el.style.fontSize = '18px';
+    p.el.tabIndex = z2 > -0.2 ? 0 : -1;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; stage.classList.add('drag'); });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  vy = dx * 0.0009; vx = -dy * 0.0009; ay += vy * 6; ax += vx * 6;
+  drag = { x: e.clientX, y: e.clientY };
+});
+addEventListener('pointerup', () => { drag = null; stage.classList.remove('drag'); });
+
+function open(i){
+  const w = WORDS[i];
+  pts.forEach((p, k) => p.el.classList.toggle('on', k === i));
+  sel = i;
+  document.getElementById('c-cat').textContent = CATS[w[1]];
+  document.getElementById('c-title').textContent = w[0];
+  document.getElementById('c-def').textContent = w[2];
+  document.getElementById('c-ex').textContent = 'Exemple : ' + w[3];
+  card.classList.add('open');
+}
+function close(){ card.classList.remove('open'); pts.forEach(p => p.el.classList.remove('on')); sel = -1; }
+document.getElementById('close').addEventListener('click', close);
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>

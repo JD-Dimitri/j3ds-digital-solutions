@@ -87,3 +87,12 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - Formulaire « Décrivez votre projet » → `POST /api/contact` (name, email, phone, budget, subject `[J3DS Agency AI] <type>`, message objectif + délai, honeypot `website`).
 - À valider : prix et volumes, nom « Jade », prestataire de paiement, vidéo de démo à la place de l'animation.
 - Vérifié : `npm run build` OK ; rendu navigateur (vite preview + API simulée) en bleu, clair, sombre, Monograph. Non testé : envoi réel du formulaire (API Symfony non lancée).
+
+## 2026-12-19 — Hub des expériences 3D
+
+- `public/experience.html` : nouvelle section `#experiences` (portail) avec 4 cartes : globe des mots, L'assemblage (PC 3D), cube vidéo, Cockpit School (bientôt, désactivé). Le bouton du hero mène à ce portail.
+- `public/globe.html` (nouveau) : sphère de 32 mots (répartition de Fibonacci), rotation automatique et au glisser, clic = définition (catégories front / back / 3D). Sans dépendance, accessible au clavier, respecte « réduire les animations ».
+- `public/pc-3d.html` : copie de `j3ds-assemblage-standalone.html` (Downloads\DOSSIER FICHIERS REDMI NOTE 15\downloads), avec un lien fixe « ← Les expériences 3D ».
+- `public/cube.html` : ajout du même lien de retour.
+- Vérifié : build OK ; globe, portail et PC 3D affichés dans le navigateur.
+- [À VÉRIFIER] Cube vidéo : sans l'API Symfony il affiche « Impossible de charger l'expérience » (appel `/api/cube-videos`). Test de bout en bout à faire avec le backend + la base (migrations) lancés.
