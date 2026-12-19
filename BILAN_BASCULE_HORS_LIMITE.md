@@ -96,3 +96,15 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - `public/cube.html` : ajout du même lien de retour.
 - Vérifié : build OK ; globe, portail et PC 3D affichés dans le navigateur.
 - [À VÉRIFIER] Cube vidéo : sans l'API Symfony il affiche « Impossible de charger l'expérience » (appel `/api/cube-videos`). Test de bout en bout à faire avec le backend + la base (migrations) lancés.
+
+## 2026-12-19 — Test de bout en bout de l'API et du cube vidéo (local, validé par Dimitri)
+
+- Test fait dans une copie du backend (dossier temporaire), avec une base dédiée `j3ds_portfolio_test` sur le MySQL de Laragon et `php -S 127.0.0.1:8000`. Aucun service Laragon redémarré ; `.env` du dépôt inchangé (surcharges dans un `.env.local` de la copie, non versionné).
+- [FAIT VÉRIFIÉ] Migrations OK (3), `site_setting` créé avec les 2 espaces désactivés. Inscription du 1er compte → ROLE_ADMIN, connexion JWT, `PUT /api/admin/settings/*` OK, envoi d'une vidéo de test (face Droite, mode Réunion), `GET /api/cube-videos` la renvoie, et le cube la lit dans le navigateur.
+- Corrections du dépôt nécessaires pour que l'API démarre :
+  - `config/routes.yaml` : import des contrôleurs par attributs (sans lui, aucune route `/api/*` hors login n'existait → 404).
+  - `config/packages/framework.yaml` : `enable_annotations` (retiré en Symfony 7) → `enable_attributes`.
+  - `bin/console` ajouté (absent du dépôt).
+- [À VÉRIFIER / décision Dimitri] `composer.json` fixe Symfony 7.0.*, version en fin de vie avec des failles connues : Composer refuse l'installation par défaut. Recommandation : passer à Symfony 7.4 (LTS). Pas de `composer.lock` versionné.
+- [À VÉRIFIER] Les clés JWT (`config/jwt/*.pem`) doivent être générées sur chaque environnement (`OPENSSL_CONF` à définir sous Windows/Laragon).
+- Base `j3ds_portfolio_test` laissée en place (compte et vidéo de test) : à supprimer quand Dimitri le souhaite.
