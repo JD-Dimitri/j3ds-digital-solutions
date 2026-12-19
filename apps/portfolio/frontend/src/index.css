@@ -151,3 +151,18 @@ body { background: var(--navy); color: var(--white); font-family:'Inter',sans-se
   color:var(--gold); font-size:0.68rem; font-weight:600;
   letter-spacing:0.08em; text-transform:uppercase;
 }
+
+/* ═══ Espace J3DS Agency AI : écriture « luxe » (titres en capitales romaines fines, filets dorés) ═══ */
+.lux { --lux-serif: 'Cormorant Garamond', Georgia, serif; }
+.lux h1, .lux h2, .lux h3, .lux .serif { font-family: var(--lux-serif); font-weight: 600; letter-spacing: -0.01em; }
+.lux .eyebrow { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+.lux .rule { height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / .55), transparent); }
+.lux .frame { position: relative; border: 1px solid rgb(var(--gold-rgb) / .22); background: var(--navy-surface); }
+.lux .frame::before, .lux .frame::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--gold); pointer-events: none; }
+.lux .frame::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.lux .frame::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+.lux .btn-lux { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.8rem; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; background: var(--gold); color: var(--on-gold); transition: all .3s ease; }
+.lux .btn-lux:hover { background: var(--gold-light); box-shadow: 0 14px 40px -14px rgb(var(--gold-rgb) / .7); }
+.lux .btn-line { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.8rem; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; border: 1px solid rgb(var(--gold-rgb) / .45); color: var(--white); transition: all .3s ease; }
+.lux .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+.lux .gradient-text { background: linear-gradient(120deg, var(--gold-light), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }

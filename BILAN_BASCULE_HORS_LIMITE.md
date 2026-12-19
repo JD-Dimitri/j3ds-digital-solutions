@@ -77,3 +77,13 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 ### Mise à jour 2026-12-19 18:30 (décisions de Dimitri)
 - Édition Paris du portail : « Architecte du Digital » conservé.
 - Accueil : bloc chiffres avec « X » (projets, clients, années, satisfaction), à remplir plus tard par Dimitri avec des valeurs vérifiées. Ne pas mettre en ligne avec des X.
+
+## 2026-12-19 — Page J3DS Agency AI (React)
+
+- `apps/portfolio/frontend/src/pages/Agency.jsx` : nouvelle page `/agency` (derrière SpaceGate `agency_ai`), qui remplace le placeholder `<Home/>` dans `App.jsx`.
+- Parcours : accroche + « carnet du mois », démonstration animée en 4 étapes, service en 4 onglets, comparatif agence / J3DS, 3 formules (Départ 79, Essor 129, Pilote 199 € HT, annuel 790/1290/1990), premier mois (J1 → J30), J3DS Projets + formulaire, FAQ, appel final avec 4 garanties.
+- Design « luxe » propre à J3DS (classes `.lux` dans `index.css` : titres Cormorant Garamond, filets dorés, cadres à coins, chiffres romains, boutons rectangulaires). Fonctionne avec les 4 thèmes.
+- Décisions Dimitri : essai = 1 mois ; « Équipe à Paris », adresse du siège à compléter (`HQ_ADDRESS`) après domiciliation ; reprendre le système de la référence, jamais son design ni ses textes.
+- Formulaire « Décrivez votre projet » → `POST /api/contact` (name, email, phone, budget, subject `[J3DS Agency AI] <type>`, message objectif + délai, honeypot `website`).
+- À valider : prix et volumes, nom « Jade », prestataire de paiement, vidéo de démo à la place de l'animation.
+- Vérifié : `npm run build` OK ; rendu navigateur (vite preview + API simulée) en bleu, clair, sombre, Monograph. Non testé : envoi réel du formulaire (API Symfony non lancée).

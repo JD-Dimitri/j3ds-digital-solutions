@@ -9,6 +9,7 @@ import { ThemeProvider } from './hooks/useTheme'
 import { SiteSettingsProvider } from './hooks/useSiteSettings'
 
 import Home      from './pages/Home'
+import Agency    from './pages/Agency'
 import About     from './pages/About'
 import Skills    from './pages/Skills'
 import Projects  from './pages/Projects'
@@ -73,7 +74,7 @@ export default function App() {
 
           {/* ── Espaces activables depuis /admin (pages complètes : étape suivante) ── */}
           <Route path="/experience" element={<Layout><SpaceGate space="experience_3d"><Navigate to="/experience.html" replace /></SpaceGate></Layout>} />
-          <Route path="/agency"     element={<Layout><SpaceGate space="agency_ai"><Home /></SpaceGate></Layout>} />
+          <Route path="/agency"     element={<Layout><SpaceGate space="agency_ai"><Agency /></SpaceGate></Layout>} />
 
           {/* ── Auth (sans layout) ── */}
           <Route path="/login"    element={<Login />} />
