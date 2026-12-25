@@ -99,7 +99,7 @@ export default function Home() {
           </motion.p>
 
           <motion.div {...fade(0.28)} className="flex flex-col sm:flex-row items-center gap-4">
-            <Link to="/projects" className="btn-gold px-8 py-4 text-sm rounded-xl">Voir mes projets →</Link>
+            <Link to="/projets" className="btn-gold px-8 py-4 text-sm rounded-xl">Voir mes projets →</Link>
             <Link to="/contact" className="px-8 py-4 text-sm font-semibold rounded-xl transition-colors"
               style={{ border: '1px solid rgb(var(--gold-rgb) / 0.25)', color: 'var(--slate-light)' }}>
               Travailler ensemble
@@ -153,7 +153,7 @@ export default function Home() {
               Sites <span className="gradient-text">en ligne</span>
             </h2>
           </div>
-          <Link to="/projects" className="text-sm" style={{ color: 'var(--gold)' }}>Tous les projets →</Link>
+          <Link to="/projets" className="text-sm" style={{ color: 'var(--gold)' }}>Tous les projets →</Link>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

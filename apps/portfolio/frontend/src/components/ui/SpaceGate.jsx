@@ -1,16 +1,32 @@
 import { Link } from 'react-router-dom'
 import Loader from './Loader'
 import { SPACES, useSiteSettings } from '../../hooks/useSiteSettings'
+import { useAuth } from '../../hooks/useAuth'
 
 /**
  * Protège une page d'espace : si l'espace est désactivé dans /admin,
  * la page « En cours de développement » remplace son contenu,
  * y compris quand on tape l'adresse directement.
+ * Un admin connecté voit quand même l'espace (aperçu), avec un bandeau.
  */
 export default function SpaceGate({ space, children }) {
   const { settings, loaded } = useSiteSettings()
+  const { user } = useAuth()
   if (!loaded) return <Loader />
   if (settings[space]) return children
+
+  if (user?.roles?.includes('ROLE_ADMIN')) {
+    return (
+      <>
+        <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-semibold shadow-lg"
+          style={{ background: 'var(--gold)', color: 'var(--on-gold)' }}>
+          Aperçu admin : « {SPACES[space].label} » est fermé au public.{' '}
+          <Link to="/admin" className="underline">Ouvrir dans /admin</Link>
+        </div>
+        {children}
+      </>
+    )
+  }
 
   return (
     <section className="min-h-[70vh] flex items-center justify-center px-6 pt-24">

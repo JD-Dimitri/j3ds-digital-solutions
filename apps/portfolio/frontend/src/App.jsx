@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import Navbar from './components/layout/Navbar'
@@ -43,12 +44,20 @@ const Layout = ({ children }) => (
   </>
 )
 
+/* Remonte en haut de page à chaque changement d'adresse (sauf ancre #section) */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
+  return null
+}
+
 export default function App() {
   return (
     <ThemeProvider>
     <AuthProvider>
     <SiteSettingsProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Toaster
           position="top-right"
           toastOptions={{
@@ -65,11 +74,17 @@ export default function App() {
         <Routes>
           {/* ── Pages publiques avec layout ── */}
           <Route path="/"         element={<Layout><Home /></Layout>} />
-          <Route path="/about"    element={<Layout><About /></Layout>} />
-          <Route path="/skills"   element={<Layout><Skills /></Layout>} />
-          <Route path="/projects" element={<Layout><Projects /></Layout>} />
+          <Route path="/a-propos"    element={<Layout><About /></Layout>} />
+          <Route path="/competences" element={<Layout><Skills /></Layout>} />
+          <Route path="/projets"     element={<Layout><Projects /></Layout>} />
           <Route path="/services" element={<Layout><Services /></Layout>} />
-          <Route path="/pricing"  element={<Layout><Pricing /></Layout>} />
+          <Route path="/tarifs"      element={<Layout><Pricing /></Layout>} />
+
+          {/* Anciennes adresses anglaises : redirigées vers les adresses françaises */}
+          <Route path="/about"    element={<Navigate to="/a-propos" replace />} />
+          <Route path="/skills"   element={<Navigate to="/competences" replace />} />
+          <Route path="/projects" element={<Navigate to="/projets" replace />} />
+          <Route path="/pricing"  element={<Navigate to="/tarifs" replace />} />
           <Route path="/contact"  element={<Layout><Contact /></Layout>} />
 
           {/* ── Espaces activables depuis /admin (pages complètes : étape suivante) ── */}

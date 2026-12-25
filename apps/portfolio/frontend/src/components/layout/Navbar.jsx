@@ -8,11 +8,11 @@ import SpaceLink from '../ui/SpaceLink'
 
 const publicLinks = [
   { to: '/',          label: 'Accueil' },
-  { to: '/about',     label: 'À propos' },
-  { to: '/skills',    label: 'Compétences' },
-  { to: '/projects',  label: 'Projets' },
+  { to: '/a-propos',     label: 'À propos' },
+  { to: '/competences',    label: 'Compétences' },
+  { to: '/projets',  label: 'Projets' },
   { to: '/services',  label: 'Services' },
-  { to: '/pricing',   label: 'Tarifs' },
+  { to: '/tarifs',   label: 'Tarifs' },
   { to: '/contact',   label: 'Contact' },
 ]
 

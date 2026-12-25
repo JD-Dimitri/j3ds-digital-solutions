@@ -17,3 +17,6 @@
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/.htaccess
+
+# Généré par Symfony 7.4 (référence de configuration pour l IDE)
+/config/reference.php

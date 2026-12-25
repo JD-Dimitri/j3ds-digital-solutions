@@ -18,7 +18,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-4" style={{ color:'var(--white)' }}>Navigation</h4>
             <div className="flex flex-col gap-2">
-              {[['Accueil','/'],['Projets','/projects'],['Services','/services'],['Tarifs','/pricing'],['Contact','/contact']].map(([l,to]) => (
+              {[['Accueil','/'],['Projets','/projets'],['Services','/services'],['Tarifs','/tarifs'],['Contact','/contact']].map(([l,to]) => (
                 <Link key={l} to={to} className="text-sm transition-colors duration-200"
                   style={{ color:'var(--slate)' }}
                   onMouseEnter={e=>e.currentTarget.style.color='var(--gold)'}

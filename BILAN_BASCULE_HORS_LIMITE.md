@@ -114,3 +114,13 @@ Le `.env` versionné n'a pas été touché (attente accord de Dimitri).
 - `composer.json` : toutes les contraintes Symfony 7.0.* → 7.4.* ; `composer.lock` versionné (Symfony v7.4.27, « No security vulnerability advisories found »).
 - [FAIT VÉRIFIÉ] Avec la config du dépôt telle quelle : cache:clear et lint:container OK, 21 routes /api, migrations OK sur base vierge, inscription admin, connexion JWT, interrupteur agency_ai, envoi vidéo (Paris, face Plafond), lecture publique, POST /api/contact OK (SMTP localhost = Mailpit).
 - Base de test `j3ds_portfolio_test` supprimée (accord de Dimitri). JEUXCOMPLETS et services Laragon non touchés.
+
+## 2026-12-20 — Projet prêt à lancer dans laragon/www + finitions du routage
+
+- `C:\laragon\www\j3ds-portfolio-unifie` = le projet unifié (branche feat/portfolio-unifie). Rendu lançable en local : `vendor/` installé (Symfony 7.4), clés JWT générées, `.env.local` (non versionné) vers la base `j3ds_portfolio` du MySQL Laragon, base créée et migrée. `.env` inchangé.
+- Adresses françaises : `/a-propos`, `/competences`, `/projets`, `/tarifs` (menu, pied de page, accueil). Les anciennes adresses anglaises redirigent.
+- `ScrollToTop` : retour en haut de page à chaque changement d'adresse (sauf ancre).
+- `SpaceGate` : un admin connecté voit un espace fermé, avec le bandeau « Aperçu admin … fermé au public ». Le public voit toujours « En cours de développement ».
+- `.gitignore` backend : `/config/reference.php` (fichier généré par Symfony 7.4).
+- [FAIT VÉRIFIÉ] Build OK ; /pricing → /tarifs ; /agency fermé pour un visiteur ; aperçu admin affiché après connexion (compte de test sur base temporaire, supprimée ensuite) ; retour en haut de page constaté.
+- Toujours ouvert : `.env` versionné sur GitHub (retrait + rotation des secrets) — en attente d'un oui explicite de Dimitri ; blocage serveur de /experience.html quand l'espace est fermé.
